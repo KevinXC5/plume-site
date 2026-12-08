@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plume — 轻盈如羽，信达瞬息</title>
+  <meta name="description" content="Plume 是一款基于 Go 与 MyGo 构建的开源原生桌面邮件客户端，告别 Electron 与 Tauri 套壳，不依赖 Chromium 与系统 WebView，支持 macOS 与 Windows，轻盈流畅、静置零耗电。">
+  <meta name="theme-color" content="#fbfbfd" id="meta-theme-color">
+  <meta property="og:title" content="Plume — 轻盈如羽，信达瞬息">
+  <meta property="og:description" content="纯 Go 与 MyGo 原生渲染的桌面邮件客户端，告别 Electron 与 Tauri 套壳，安装包仅 5.8 MB，静置 0.0% CPU 占用。">
+  <meta property="og:image" content="./assets/screenshots/plume-light-home.png">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" id="site-favicon" type="image/svg+xml" href="./assets/icons/icon-light.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-light.png">
+
+  <!-- 首屏绘制前同步解析主题，避免深色模式下出现白屏闪烁 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('plume-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#090b10' : '#fbfbfd');
+        var fav = document.getElementById('site-favicon');
+        if (fav) fav.setAttribute('href', theme === 'dark' ? './assets/icons/icon-dark.svg' : './assets/icons/icon-light.svg');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- 顶部极细阅读进度条 -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 多层流动羽翼光晕与径向淡出微点阵背景 -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-primary"></div>
+    <div class="ambient-orb ambient-orb-secondary"></div>
+    <div class="ambient-orb ambient-orb-tertiary"></div>
+  </div>
+
+  <!-- 顶部悬浮毛玻璃导航栏 -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#top" aria-label="Plume 首页">
+        <img
+          class="brand-icon"
+          id="nav-brand-icon"
+          src="./assets/icons/icon-light.svg"
+          data-light-src="./assets/icons/icon-light.svg"
+          data-dark-src="./assets/icons/icon-dark.svg"
+          alt="Plume 图标"
+          width="30"
+          height="30"
+        >
+        <span class="brand-name">Plume</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <span class="nav-magic-pill" id="nav-magic-pill" aria-hidden="true"></span>
+        <a href="#features" data-nav-section="features">特性</a>
+        <a href="#benchmarks" data-nav-section="benchmarks">实测</a>
+        <a href="#download" data-nav-section="download">下载</a>
+        <a href="https://github.com/KevinXC5/plume" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg class="icon-external" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5.5 3.5H12.5V10.5M12.2 3.8L3.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="切换浅色或深色外观"
+          title="切换外观"
+        >
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M17.5 10H15.8M4.2 10H2.5M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3M15.3 15.3L14.1 14.1M5.9 5.9L4.7 4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.9 12.6A6.4 6.4 0 0 1 7.4 4.1a6.6 6.6 0 1 0 8.5 8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-compact btn-primary" href="#download">立即下载</a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="展开导航菜单"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端折叠菜单 -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <div class="mobile-nav-inner container">
+        <a href="#features" class="mobile-nav-link">核心特性</a>
+        <a href="#benchmarks" class="mobile-nav-link">性能实测</a>
+        <a href="#download" class="mobile-nav-link">多平台下载</a>
+        <a href="https://github.com/KevinXC5/plume" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub 源码</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 首屏 -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="hero-badge hero-stagger" style="--stagger: 0;">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>纯 Go 与 MyGo 原生构建</span>
+            <span class="hero-badge-sep" aria-hidden="true"></span>
+            <span>告别 Electron 与 Tauri</span>
+          </div>
+
+          <h1 class="hero-title hero-stagger" style="--stagger: 1;">
+            <span class="hero-title-main">轻盈如羽，</span><span class="hero-title-accent">信达瞬息</span>
+          </h1>
+
+          <p class="hero-subtitle hero-stagger" style="--stagger: 2;">
+            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳，不依赖 Chromium 与系统 WebView。安装包仅 5.8 MB，静置零 CPU 占用，让收发与整理回归纯粹顺滑。
+          </p>
+
+          <div class="hero-cta-group hero-stagger" style="--stagger: 3;">
+            <a
+              class="btn btn-lg btn-primary hero-download-btn"
+              id="hero-download-btn"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.5/plume-0.1.5-arm64.dmg"
+            >
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.2V12.6M10 12.6L6.4 9M10 12.6L13.6 9M4 15.8H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="hero-download-label">下载 macOS Apple Silicon 版</span>
+            </a>
+
+            <a
+              class="btn btn-lg btn-secondary"
+              href="https://github.com/KevinXC5/plume"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 10 2Z"/>
+              </svg>
+              <span>查看源码</span>
+            </a>
+          </div>
+
+          <div class="hero-meta hero-stagger" style="--stagger: 4;" id="hero-meta">
+            <span id="hero-meta-spec">v0.1.5 · 5.8 MB · macOS 13.0+</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <a href="#download" class="meta-link">其他平台与架构</a>
+          </div>
+        </div>
+
+        <!-- 交互式主界面预览舞台（滚动 3D 展开 + 指针微倾 + Magic Move 切换） -->
+        <div class="hero-stage hero-stagger" style="--stagger: 5;">
+          <div class="stage-toolbar">
+            <div class="segmented-control" id="preview-segmented" role="tablist" aria-label="预览界面外观">
+              <span class="segment-indicator" id="preview-segment-indicator" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="segmented-btn is-active"
+                id="preview-mode-light"
+                role="tab"
+                aria-selected="true"
+                data-preview-mode="light"
+              >浅色外观</button>
+              <button
+                type="button"
+                class="segmented-btn"
+                id="preview-mode-dark"
+                role="tab"
+                aria-selected="false"
+                data-preview-mode="dark"
+              >深色外观</button>
+            </div>
+            <span class="stage-caption" id="hero-stage-caption">三栏极简布局 · 多账号标签 · 即时发件人聚合</span>
+          </div>
+
+          <div class="window-showcase" id="hero-showcase" data-preview="light">
+            <div class="window-stage-glow" aria-hidden="true"></div>
+            <div class="window-stage-3d" id="hero-stage-3d">
+              <button
+                type="button"
+                class="window-frame-btn"
+                id="hero-zoom-trigger"
+                aria-label="放大查看 Plume 主界面截图"
+              >
+                <span class="window-stage-sheen" aria-hidden="true"></span>
+                <img
+                  class="window-shot window-shot-light is-visible"
+                  id="hero-shot-light"
+                  src="./assets/screenshots/plume-light-home.png"
+                  alt="Plume 浅色主界面：三栏布局、多账号标签、聚合提示与清晰邮件阅读区"
+                  width="2880"
+                  height="2000"
+                  fetchpriority="high"
+                >
+                <img
+                  class="window-shot window-shot-dark"
+                  id="hero-shot-dark"
+                  src="./assets/screenshots/plume-dark-home.png"
+                  alt="Plume 深色主界面：发件人聚合视图、手风琴折叠行与深色折角附件卡片"
+                  width="2880"
+                  height="2000"
+                >
+                <span class="zoom-hint" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M10.5 2.5H13.5V5.5M5.5 13.5H2.5V10.5M13.3 2.7L9.4 6.6M2.7 13.3L6.6 9.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  查看高清原图
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心特性交互展示 -->
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">核心体验</span>
+          <h2 class="section-title">每一处交互，都按原生标准打磨</h2>
+          <p class="section-desc">
+            从会话手风琴与折角文档附件，到内置 AI 摘要与多邮箱统一管理，克制排布让高频操作顺手自然。
+          </p>
+        </div>
+
+        <!-- 交互式特性切换舞台 -->
+        <div class="feature-explorer reveal" data-spotlight>
+          <div class="feature-tabs" id="feature-tabs" role="tablist" aria-label="Plume 核心特性">
+            <div class="feature-tab-indicator" id="feature-tab-indicator" aria-hidden="true"></div>
+
+            <button
+              type="button"
+              class="feature-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="feature-panel"
+              data-feature="aggregate"
+            >
+              <div class="feature-tab-head">
+                <span class="feature-tab-index">01</span>
+                <h3 class="feature-tab-title">会话手风琴与折角附件</h3>
+              </div>
+              <p class="feature-tab-text">
+                同一主题往来折叠为手风琴卡片，清晰呈现上下文；多格式精工折角文档卡片支持悬停复制、另存为与右键定位。
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="feature-panel"
+              data-feature="darkmode"
+            >
+              <div class="feature-tab-head">
+                <span class="feature-tab-index">02</span>
+                <h3 class="feature-tab-title">发件人聚合与深色美学</h3>
+              </div>
+              <p class="feature-tab-text">
+                一键归拢同一发件人的历史邮件，随时切换或取消聚合；浅深外观遵循统一语义色板，夜间阅读同样通透护眼。
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="feature-panel"
+              data-feature="ai"
+            >
+              <div class="feature-tab-head">
+                <span class="feature-tab-index">03</span>
+                <h3 class="feature-tab-title">AI 智能摘要与快捷回复</h3>
+              </div>
+              <p class="feature-tab-text">
+                提炼自然流畅的段落摘要并生成上下文回复建议，兼容 DeepSeek、OpenAI、通义千问、智谱 GLM、OpenRouter 与本地 Ollama。
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="feature-panel"
+              data-feature="accounts"
+            >
+              <div class="feature-tab-head">
+                <span class="feature-tab-index">04</span>
+                <h3 class="feature-tab-title">多邮箱统一收发管理</h3>
+              </div>
+              <p class="feature-tab-text">
+                内置 Gmail、QQ 邮箱、网易 163、iCloud 与自定义 IMAP/SMTP 快捷配置，配合 SQLite 离线缓存，多账号如一处流畅协作。
+              </p>
+            </button>
+          </div>
+
+          <div class="feature-stage" id="feature-panel" role="tabpanel">
+            <button
+              type="button"
+              class="feature-visual-btn"
+              id="feature-zoom-trigger"
+              aria-label="放大查看当前特性截图"
+            >
+              <img
+                class="feature-shot is-visible"
+                data-feature-shot="aggregate"
+                src="./assets/screenshots/plume-light-aggregate-attachments.png"
+                alt="Plume 会话聚合手风琴与多格式折角文档附件卡片"
+                width="2880"
+                height="2000"
+                decoding="async"
+              >
+              <img
+                class="feature-shot"
+                data-feature-shot="darkmode"
+                src="./assets/screenshots/plume-dark-home.png"
+                alt="Plume 深色外观与发件人聚合视图"
+                width="2880"
+                height="2000"
+                decoding="async"
+              >
+              <img
+                class="feature-shot"
+                data-feature-shot="ai"
+                src="./assets/screenshots/plume-light-ai-reply.png"
+                alt="Plume 内置 AI 智能摘要与快捷回复建议"
+                width="2880"
+                height="2000"
+                decoding="async"
+              >
+              <img
+                class="feature-shot"
+                data-feature-shot="accounts"
+                src="./assets/screenshots/plume-accounts-dialog.png"
+                alt="Plume 五合一邮箱账号管理弹窗"
+                width="2880"
+                height="2000"
+                decoding="async"
+              >
+              <span class="zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path d="M10.5 2.5H13.5V5.5M5.5 13.5H2.5V10.5M13.3 2.7L9.4 6.6M2.7 13.3L6.6 9.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                放大细节
+              </span>
+            </button>
+
+            <div class="feature-stage-footer">
+              <div class="feature-pills" id="feature-pills">
+                <span class="feature-pill">手风琴折叠行</span>
+                <span class="feature-pill">PDF / XLS / PPT / ZIP 折角卡片</span>
+                <span class="feature-pill">悬停复制与右键定位</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 细节能力 Bento 网格（视觉微插画 + 指针追光边框 + 错落显现） -->
+        <div class="bento-grid">
+          <article class="bento-card reveal" style="--reveal-delay: 0ms;" data-spotlight>
+            <div class="bento-visual visual-docs" aria-hidden="true">
+              <span class="mini-doc doc-pdf"><i></i><b>PDF</b></span>
+              <span class="mini-doc doc-xls"><i></i><b>XLS</b></span>
+              <span class="mini-doc doc-ppt"><i></i><b>PPT</b></span>
+              <span class="mini-doc doc-zip"><i></i><b>ZIP</b></span>
+            </div>
+            <h3>折角文档风附件</h3>
+            <p>按文件类型区分色彩徽章，鼠标悬停即可快捷复制、另存为，右键直达系统目录定位。</p>
+          </article>
+
+          <article class="bento-card reveal" style="--reveal-delay: 60ms;" data-spotlight>
+            <div class="bento-visual visual-cleanup" aria-hidden="true">
+              <div class="cleanup-head">
+                <span class="cleanup-flag">
+                  <svg viewBox="0 0 14 14" fill="none"><path d="M3.2 2.2V11.8M3.2 2.8H10.6L8.9 5.3L10.6 7.8H3.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  红旗保护已开启
+                </span>
+                <span class="cleanup-size">可释放 1.4 GB</span>
+              </div>
+              <div class="cleanup-track">
+                <span class="cleanup-fill"></span>
+              </div>
+              <div class="cleanup-chips">
+                <span>大附件</span>
+                <span>一年前</span>
+                <span>已归档</span>
+              </div>
+            </div>
+            <h3>邮箱空间清理</h3>
+            <p>按大体积邮件、附件与时间区间精准筛查，默认保护红旗重要邮件，安全释放云端空间。</p>
+          </article>
+
+          <article class="bento-card reveal" style="--reveal-delay: 120ms;" data-spotlight>
+            <div class="bento-visual visual-search" aria-hidden="true">
+              <div class="mini-searchbar">
+                <svg viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.7 10.7L13.6 13.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                <span class="mini-search-text">设计规范评审</span>
+                <span class="mini-search-tag">SQLite</span>
+              </div>
+              <div class="mini-search-meta">
+                <span>跨 4 个账号</span>
+                <span>离线秒开</span>
+              </div>
+            </div>
+            <h3>离线缓存与跨目录搜索</h3>
+            <p>SQLite 本地存储引擎保障断网亦可查阅全文，跨账号、跨文件夹即时定位目标邮件。</p>
+          </article>
+
+          <article class="bento-card reveal" style="--reveal-delay: 180ms;" data-spotlight>
+            <div class="bento-visual visual-command" aria-hidden="true">
+              <div class="keycap-pair">
+                <span class="keycap">⌘</span>
+                <span class="keycap-plus">+</span>
+                <span class="keycap">K</span>
+              </div>
+              <span class="command-hint-pill">快速跳转 · 切换账号 · 写邮件</span>
+            </div>
+            <h3>全局命令面板</h3>
+            <p>随时按下快捷键唤起全局命令面板，快速切换账号、跳转目录、撰写新邮件或触发常用操作。</p>
+          </article>
+
+          <article class="bento-card reveal" style="--reveal-delay: 240ms;" data-spotlight>
+            <div class="bento-visual visual-menubar" aria-hidden="true">
+              <div class="mini-menubar-pill">
+                <span class="menubar-feather">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M13 3C9.6 3.2 6.8 5.4 5.5 8.6L3.4 12.6L4.6 13L6.2 10.2C8.9 10 11.9 7.8 13 3Z" fill="currentColor"/></svg>
+                </span>
+                <span class="menubar-count">3</span>
+                <span class="menubar-divider"></span>
+                <span class="menubar-time">14:05</span>
+              </div>
+              <span class="menubar-sub">菜单栏与托盘实时未读</span>
+            </div>
+            <h3>菜单栏与系统托盘</h3>
+            <p>常驻系统菜单栏或托盘实时呈现未读数量，来信第一时间知晓，无多余弹窗干扰。</p>
+          </article>
+
+          <article class="bento-card reveal" style="--reveal-delay: 300ms;" data-spotlight>
+            <div class="bento-visual visual-security" aria-hidden="true">
+              <div class="shield-badge">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.2L19 6V11.8C19 16.4 16 19.9 12 21.2C8 19.9 5 16.4 5 11.8V6L12 3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M9 12.2L11.1 14.3L15.2 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="security-tags">
+                <span class="security-tag">Keychain 加密</span>
+                <span class="security-tag security-tag-sig">Ed25519 验签</span>
+              </div>
+            </div>
+            <h3>钥匙串加密与签名更新</h3>
+            <p>凭据依托系统钥匙串安全存储；内置 Ed25519 签名校验的在线增量更新，升级轻快安心。</p>
+          </article>
+        </div>
+
+        <!-- 原生双形态图标匠心展示条 -->
+        <div class="craft-banner reveal" data-spotlight>
+          <div class="craft-banner-copy">
+            <span class="section-eyebrow">视觉细节</span>
+            <h3>浅深双形态原生图标</h3>
+            <p>
+              响应 macOS 浅色与深色外观规范。日间呈珠光冷白底板与靛青羽笔，夜间自动切换深炭玻璃与柔光羽锋，融入程序坞的每一处光影。
+            </p>
+            <div class="craft-tags">
+              <span>珠光浅色形态</span>
+              <span>深炭微光形态</span>
+              <span>同心圆角几何</span>
+            </div>
+          </div>
+          <div class="craft-banner-media">
+            <img
+              src="./assets/screenshots/app-icons-showcase.png"
+              alt="Plume macOS 浅色与深色双形态应用图标展示"
+              width="960"
+              height="480"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 性能实测区 -->
+    <section class="benchmarks section" id="benchmarks">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">性能实测</span>
+          <h2 class="section-title">原生架构，轻盈得看得见</h2>
+          <p class="section-desc">
+            纯 Go 逻辑层搭配 MyGo 原生界面引擎，告别 Electron 与 Tauri 浏览器套壳，原生渲染每一帧。以下数据均采集自日常多账号真实邮箱负载。
+          </p>
+        </div>
+
+        <div class="bench-env reveal">
+          <span class="bench-env-label">实测环境</span>
+          <span class="bench-env-item">Apple Silicon Mac</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span class="bench-env-item">4 个真实 IMAP 邮箱</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span class="bench-env-item">350+ 封邮件</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span class="bench-env-item">112 封含内嵌图片 HTML 邮件</span>
+        </div>
+
+        <div class="metrics-grid" id="metrics-grid">
+          <article class="metric-card reveal" style="--reveal-delay: 0ms;" data-spotlight>
+            <div class="metric-top">
+              <span class="metric-label">安装包体积</span>
+              <span class="metric-tag">macOS DMG</span>
+            </div>
+            <div class="metric-value">
+              <span class="metric-num" data-count-to="5.8" data-count-decimals="1">5.8</span><span class="metric-unit">MB</span>
+            </div>
+            <div class="metric-compare" aria-hidden="true">
+              <div class="compare-row">
+                <span class="compare-name is-plume">Plume</span>
+                <div class="compare-track"><span class="compare-bar is-plume" style="--bar: 8%;"></span></div>
+              </div>
+              <div class="compare-row">
+                <span class="compare-name">常见套壳</span>
+                <div class="compare-track"><span class="compare-bar" style="--bar: 92%;"></span></div>
+              </div>
+            </div>
+            <p class="metric-note">单一原生二进制封装，不含 Chromium 与 WebView 套壳冗余，数秒即可下载完成。</p>
+          </article>
+
+          <article class="metric-card reveal" style="--reveal-delay: 70ms;" data-spotlight>
+            <div class="metric-top">
+              <span class="metric-label">静置 CPU 占用</span>
+              <span class="metric-tag">Idle</span>
+            </div>
+            <div class="metric-value">
+              <span class="metric-num" data-count-to="0.0" data-count-decimals="1">0.0</span><span class="metric-unit">%</span>
+            </div>
+            <div class="metric-compare" aria-hidden="true">
+              <div class="idle-wave">
+                <span class="idle-line"></span>
+                <span class="idle-dot"></span>
+                <span class="idle-label">零轮询 · 零常驻动画</span>
+              </div>
+            </div>
+            <p class="metric-note">事件驱动架构，彻底告别后台高频轮询与浏览器进程唤醒，全天挂机几乎不耗电。</p>
+          </article>
+
+          <article class="metric-card reveal" style="--reveal-delay: 140ms;" data-spotlight>
+            <div class="metric-top">
+              <span class="metric-label">物理内存占用</span>
+              <span class="metric-tag">4 邮箱实测</span>
+            </div>
+            <div class="metric-value">
+              <span class="metric-num" data-count-to="169" data-count-decimals="0">169</span><span class="metric-unit">MB</span>
+            </div>
+            <div class="metric-compare" aria-hidden="true">
+              <div class="compare-row">
+                <span class="compare-name is-plume">Plume</span>
+                <div class="compare-track"><span class="compare-bar is-plume" style="--bar: 26%;"></span></div>
+              </div>
+              <div class="compare-row">
+                <span class="compare-name">浏览器内核</span>
+                <div class="compare-track"><span class="compare-bar" style="--bar: 88%;"></span></div>
+              </div>
+            </div>
+            <p class="metric-note">已包含 Retina 高分屏窗口表面与原生 HTML 邮件视图，长期运行内存依然平稳克制。</p>
+          </article>
+
+          <article class="metric-card reveal" style="--reveal-delay: 210ms;" data-spotlight>
+            <div class="metric-top">
+              <span class="metric-label">正文内存管理</span>
+              <span class="metric-tag">即时回收</span>
+            </div>
+            <div class="metric-value">
+              <span class="metric-num metric-num-text">按需加载</span>
+            </div>
+            <div class="metric-compare" aria-hidden="true">
+              <div class="memory-flow">
+                <span class="memory-step">&gt; 24 KB 独立缓存</span>
+                <span class="memory-arrow">→</span>
+                <span class="memory-step is-active">切换即释放</span>
+              </div>
+            </div>
+            <p class="metric-note">大容量富文本 HTML 正文独立按需加载，切换邮件后即刻释放内存，久用依旧轻快。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 多平台下载区 -->
+    <section class="download section" id="download">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">立即体验</span>
+          <h2 class="section-title">下载 Plume</h2>
+          <p class="section-desc">
+            免费开源，遵循 GPL-3.0 协议。自动同步 GitHub 最新正式版本，原生安装包开箱即用。
+          </p>
+        </div>
+
+        <div class="release-status-bar reveal">
+          <div class="release-status-left">
+            <span class="release-dot" aria-hidden="true"></span>
+            <span>最新版本</span>
+            <strong class="release-tag-text" data-release-version>v0.1.5</strong>
+            <span class="release-date" id="release-date"></span>
+          </div>
+          <a
+            class="release-notes-link"
+            id="release-notes-link"
+            href="https://github.com/KevinXC5/plume/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            查看更新日志
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card reveal" style="--reveal-delay: 0ms;" data-platform-card="mac-arm64" data-spotlight>
+            <div class="download-card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.65 12.64c-.02-2.16 1.77-3.2 1.85-3.25-1.01-1.48-2.58-1.68-3.14-1.7-1.33-.14-2.61.79-3.29.79-.68 0-1.72-.77-2.84-.75-1.46.02-2.81.85-3.56 2.16-1.52 2.64-.39 6.55 1.09 8.69.72 1.05 1.58 2.22 2.71 2.18 1.09-.04 1.5-.7 2.82-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.63-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.27-.87-2.29-3.55ZM14.5 6.26c.6-.73 1.01-1.74.9-2.76-.87.04-1.93.58-2.55 1.31-.55.64-1.04 1.67-.91 2.66.97.08 1.96-.49 2.56-1.21Z"/>
+                </svg>
+              </div>
+              <span class="recommend-badge" hidden>推荐下载</span>
+            </div>
+            <h3 class="download-title">macOS Apple Silicon</h3>
+            <p class="download-subtitle">适用于 M1 / M2 / M3 / M4 芯片，macOS 13.0 及以上</p>
+            <code class="download-filename" data-asset-name="mac-arm64">plume-0.1.5-arm64.dmg</code>
+            <a
+              class="btn btn-md btn-primary download-action"
+              data-asset-link="mac-arm64"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.5/plume-0.1.5-arm64.dmg"
+            >
+              下载 DMG 安装包
+            </a>
+          </article>
+
+          <article class="download-card reveal" style="--reveal-delay: 80ms;" data-platform-card="mac-amd64" data-spotlight>
+            <div class="download-card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.65 12.64c-.02-2.16 1.77-3.2 1.85-3.25-1.01-1.48-2.58-1.68-3.14-1.7-1.33-.14-2.61.79-3.29.79-.68 0-1.72-.77-2.84-.75-1.46.02-2.81.85-3.56 2.16-1.52 2.64-.39 6.55 1.09 8.69.72 1.05 1.58 2.22 2.71 2.18 1.09-.04 1.5-.7 2.82-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.63-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.27-.87-2.29-3.55ZM14.5 6.26c.6-.73 1.01-1.74.9-2.76-.87.04-1.93.58-2.55 1.31-.55.64-1.04 1.67-.91 2.66.97.08 1.96-.49 2.56-1.21Z"/>
+                </svg>
+              </div>
+              <span class="recommend-badge" hidden>推荐下载</span>
+            </div>
+            <h3 class="download-title">macOS Intel</h3>
+            <p class="download-subtitle">适用于 Intel x86_64 处理器，macOS 13.0 及以上</p>
+            <code class="download-filename" data-asset-name="mac-amd64">plume-0.1.5-amd64.dmg</code>
+            <a
+              class="btn btn-md btn-secondary download-action"
+              data-asset-link="mac-amd64"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.5/plume-0.1.5-amd64.dmg"
+            >
+              下载 DMG 安装包
+            </a>
+          </article>
+
+          <article class="download-card reveal" style="--reveal-delay: 160ms;" data-platform-card="win-amd64" data-spotlight>
+            <div class="download-card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.5 5.4L10.8 4.4V11.4H3.5V5.4ZM11.8 4.25L20.5 3V11.4H11.8V4.25ZM3.5 12.4H10.8V19.45L3.5 18.45V12.4ZM11.8 12.4H20.5V20.85L11.8 19.6V12.4Z"/>
+                </svg>
+              </div>
+              <span class="recommend-badge" hidden>推荐下载</span>
+            </div>
+            <h3 class="download-title">Windows 64 位</h3>
+            <p class="download-subtitle">适用于 Windows amd64 桌面环境，标准安装程序</p>
+            <code class="download-filename" data-asset-name="win-amd64">plume-setup-0.1.5-amd64.exe</code>
+            <a
+              class="btn btn-md btn-secondary download-action"
+              data-asset-link="win-amd64"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.5/plume-setup-0.1.5-amd64.exe"
+            >
+              下载安装程序
+            </a>
+          </article>
+        </div>
+
+        <p class="download-footnote reveal">
+          想要历史版本或核对源码？前往
+          <a href="https://github.com/KevinXC5/plume/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          查看完整发行记录。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 简洁页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          class="footer-icon"
+          id="footer-brand-icon"
+          src="./assets/icons/icon-light.svg"
+          data-light-src="./assets/icons/icon-light.svg"
+          data-dark-src="./assets/icons/icon-dark.svg"
+          alt="Plume 图标"
+          width="26"
+          height="26"
+        >
+        <div>
+          <div class="footer-title">Plume</div>
+          <div class="footer-slogan">轻盈如羽，信达瞬息</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/KevinXC5/plume" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="https://github.com/KevinXC5/plume/releases" target="_blank" rel="noopener noreferrer">发行版本</a>
+        <a href="https://github.com/KevinXC5/plume/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+        <a href="https://github.com/KevinXC5/plume/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 协议</a>
+      </div>
+
+      <div class="footer-meta">
+        基于 Go 与 MyGo 原生构建 · 开源协议 GPL-3.0
+      </div>
+    </div>
+  </footer>
+
+  <!-- 高清截图灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="高清截图预览" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <img id="lightbox-img" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
