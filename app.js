@@ -7,7 +7,7 @@
   'use strict';
 
   var REPO = 'KevinXC5/plume';
-  var FALLBACK_VERSION = '0.1.5';
+  var FALLBACK_VERSION = '0.1.7';
   var FALLBACK_TAG = 'v' + FALLBACK_VERSION;
   var RELEASES_LATEST_PAGE = 'https://github.com/' + REPO + '/releases/latest';
   var RELEASES_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
@@ -15,20 +15,20 @@
 
   var FEATURE_META = {
     aggregate: {
-      caption: '会话聚合手风琴与多格式折角文档附件卡片',
-      pills: ['手风琴折叠行', 'PDF / XLS / PPT / ZIP 折角卡片', '悬停复制与右键定位']
+      caption: '会话聚合手风琴、折角文档附件与 HTML 表格保真回复',
+      pills: ['手风琴折叠行', 'PDF / XLS / PPT / ZIP 折角卡片', 'HTML 表格保真回复与签名分割线']
     },
     darkmode: {
-      caption: '深色外观与发件人一键聚合视图',
-      pills: ['发件人一键归拢', '支持随时取消聚合', '深色折角附件 XLS / DOC']
+      caption: '深色外观、发件人一键聚合与快捷多选整理',
+      pills: ['发件人一键归拢', '顶栏一键多选与 ⌘A 全选', '废纸篓原目录还原']
     },
     ai: {
-      caption: 'AI 智能摘要与上下文快捷回复建议',
-      pills: ['自然段落摘要', '一键回复建议', 'DeepSeek / OpenAI / 通义千问 / Ollama']
+      caption: 'AI 智能摘要、上下文快捷回复与可搜索模型选择器',
+      pills: ['自然段落摘要', '全量模型拉取与实时搜索单选', 'DeepSeek / OpenAI / 通义千问 / Ollama']
     },
     accounts: {
-      caption: '五合一多邮箱账号管理与快速配置',
-      pills: ['Gmail / QQ / 163 / iCloud', '自定义 IMAP / SMTP', 'SQLite 离线缓存']
+      caption: '五合一多邮箱账号管理与全目录 UID 轻量增量同步',
+      pills: ['Gmail / QQ / 163 / iCloud', '全目录 UID 轻量增量同步', 'SQLite WAL + FTS5 离线缓存']
     }
   };
 
@@ -137,8 +137,8 @@
 
     if (caption) {
       caption.textContent = normalized === 'dark'
-        ? '深色语义色板 · 发件人聚合视图 · 手风琴折叠与深色折角附件'
-        : '三栏极简布局 · 多账号标签 · 即时发件人聚合';
+        ? '深色语义色板 · 发件人聚合视图 · 顶栏多选与深色折角附件'
+        : '三栏极简布局 · 顶栏一键多选与 ⌘A 全选 · 即时发件人聚合';
     }
 
     document.querySelectorAll('[data-preview-mode]').forEach(function (btn) {
@@ -667,7 +667,7 @@
     } else {
       heroBtn.setAttribute('href', releaseState.assets['mac-arm64'].url);
       heroLabel.textContent = '下载 macOS Apple Silicon 版';
-      heroMeta.textContent = releaseState.tag + ' · 5.8 MB · macOS 13.0+';
+      heroMeta.textContent = releaseState.tag + ' · 7.3 MB · macOS 13.0+';
     }
   }
 

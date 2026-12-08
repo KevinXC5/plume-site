@@ -7,7 +7,7 @@
   <meta name="description" content="Plume 是一款基于 Go 与 MyGo 构建的开源原生桌面邮件客户端，告别 Electron 与 Tauri 套壳，不依赖 Chromium 与系统 WebView，支持 macOS 与 Windows，轻盈流畅、静置零耗电。">
   <meta name="theme-color" content="#fbfbfd" id="meta-theme-color">
   <meta property="og:title" content="Plume — 轻盈如羽，信达瞬息">
-  <meta property="og:description" content="纯 Go 与 MyGo 原生渲染的桌面邮件客户端，告别 Electron 与 Tauri 套壳，安装包仅 5.8 MB，静置 0.0% CPU 占用。">
+  <meta property="og:description" content="纯 Go 与 MyGo 原生渲染的桌面邮件客户端，告别 Electron 与 Tauri 套壳，安装包仅 7.3 MB，静置 0.0% CPU 占用。">
   <meta property="og:image" content="./assets/screenshots/plume-light-home.png">
   <meta property="og:type" content="website">
 
@@ -135,14 +135,14 @@
           </h1>
 
           <p class="hero-subtitle hero-stagger" style="--stagger: 2;">
-            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳，不依赖 Chromium 与系统 WebView。安装包仅 5.8 MB，静置零 CPU 占用，让收发与整理回归纯粹顺滑。
+            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳，不依赖 Chromium 与系统 WebView。安装包仅 7.3 MB，静置零 CPU 占用，让收发、多选整理与富文本回复回归纯粹顺滑。
           </p>
 
           <div class="hero-cta-group hero-stagger" style="--stagger: 3;">
             <a
               class="btn btn-lg btn-primary hero-download-btn"
               id="hero-download-btn"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.5/plume-0.1.5-arm64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.7/plume-0.1.7-arm64.dmg"
             >
               <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.2V12.6M10 12.6L6.4 9M10 12.6L13.6 9M4 15.8H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -164,7 +164,7 @@
           </div>
 
           <div class="hero-meta hero-stagger" style="--stagger: 4;" id="hero-meta">
-            <span id="hero-meta-spec">v0.1.5 · 5.8 MB · macOS 13.0+</span>
+            <span id="hero-meta-spec">v0.1.7 · 7.3 MB · macOS 13.0+</span>
             <span class="meta-dot" aria-hidden="true"></span>
             <a href="#download" class="meta-link">其他平台与架构</a>
           </div>
@@ -192,7 +192,7 @@
                 data-preview-mode="dark"
               >深色外观</button>
             </div>
-            <span class="stage-caption" id="hero-stage-caption">三栏极简布局 · 多账号标签 · 即时发件人聚合</span>
+            <span class="stage-caption" id="hero-stage-caption">三栏极简布局 · 顶栏一键多选与 ⌘A 全选 · 即时发件人聚合</span>
           </div>
 
           <div class="window-showcase" id="hero-showcase" data-preview="light">
@@ -264,7 +264,7 @@
                 <h3 class="feature-tab-title">会话手风琴与折角附件</h3>
               </div>
               <p class="feature-tab-text">
-                同一主题往来折叠为手风琴卡片，清晰呈现上下文；多格式精工折角文档卡片支持悬停复制、另存为与右键定位。
+                同一主题往来折叠为手风琴卡片，清晰呈现上下文；多格式折角文档附件支持悬停复制、另存为与右键定位，回复转发无损保留原 HTML 表格排版。
               </p>
             </button>
 
@@ -281,7 +281,7 @@
                 <h3 class="feature-tab-title">发件人聚合与深色美学</h3>
               </div>
               <p class="feature-tab-text">
-                一键归拢同一发件人的历史邮件，随时切换或取消聚合；浅深外观遵循统一语义色板，夜间阅读同样通透护眼。
+                一键归拢同一发件人的历史邮件，配合顶栏多选开关、⌘A 全选与废纸篓原目录还原；浅深外观遵循统一语义色板，夜间阅读通透护眼。
               </p>
             </button>
 
@@ -298,7 +298,7 @@
                 <h3 class="feature-tab-title">AI 智能摘要与快捷回复</h3>
               </div>
               <p class="feature-tab-text">
-                提炼自然流畅的段落摘要并生成上下文回复建议，兼容 DeepSeek、OpenAI、通义千问、智谱 GLM、OpenRouter 与本地 Ollama。
+                提炼自然段落摘要并生成上下文回复建议；内置 DeepSeek、OpenAI、通义千问、智谱 GLM、OpenRouter 与本地 Ollama，支持全量模型拉取与可搜索单选。
               </p>
             </button>
 
@@ -315,7 +315,7 @@
                 <h3 class="feature-tab-title">多邮箱统一收发管理</h3>
               </div>
               <p class="feature-tab-text">
-                内置 Gmail、QQ 邮箱、网易 163、iCloud 与自定义 IMAP/SMTP 快捷配置，配合 SQLite 离线缓存，多账号如一处流畅协作。
+                内置 Gmail、QQ 邮箱、网易 163、iCloud 与自定义 IMAP/SMTP 快捷配置，全目录 UID 轻量增量同步配合 SQLite 离线缓存，多账号如一处流畅协作。
               </p>
             </button>
           </div>
@@ -375,7 +375,7 @@
               <div class="feature-pills" id="feature-pills">
                 <span class="feature-pill">手风琴折叠行</span>
                 <span class="feature-pill">PDF / XLS / PPT / ZIP 折角卡片</span>
-                <span class="feature-pill">悬停复制与右键定位</span>
+                <span class="feature-pill">HTML 表格保真回复与签名分割线</span>
               </div>
             </div>
           </div>
@@ -412,8 +412,8 @@
                 <span>已归档</span>
               </div>
             </div>
-            <h3>邮箱空间清理</h3>
-            <p>按大体积邮件、附件与时间区间精准筛查，默认保护红旗重要邮件，安全释放云端空间。</p>
+            <h3>邮箱空间清理与存储直达</h3>
+            <p>按大体积邮件、附件与时间区间精准筛查，默认保护红旗重要邮件，支持一键打开本地存储目录并安全释放空间。</p>
           </article>
 
           <article class="bento-card reveal" style="--reveal-delay: 120ms;" data-spotlight>
@@ -428,8 +428,8 @@
                 <span>离线秒开</span>
               </div>
             </div>
-            <h3>离线缓存与跨目录搜索</h3>
-            <p>SQLite 本地存储引擎保障断网亦可查阅全文，跨账号、跨文件夹即时定位目标邮件。</p>
+            <h3>离线缓存与增量同步</h3>
+            <p>纯 Go SQLite（WAL + FTS5）本地存储引擎支持全目录 UID 增量同步与断网秒开全文检索，跨账号即时定位邮件。</p>
           </article>
 
           <article class="bento-card reveal" style="--reveal-delay: 180ms;" data-spotlight>
@@ -535,7 +535,7 @@
               <span class="metric-tag">macOS DMG</span>
             </div>
             <div class="metric-value">
-              <span class="metric-num" data-count-to="5.8" data-count-decimals="1">5.8</span><span class="metric-unit">MB</span>
+              <span class="metric-num" data-count-to="7.3" data-count-decimals="1">7.3</span><span class="metric-unit">MB</span>
             </div>
             <div class="metric-compare" aria-hidden="true">
               <div class="compare-row">
@@ -591,20 +591,20 @@
 
           <article class="metric-card reveal" style="--reveal-delay: 210ms;" data-spotlight>
             <div class="metric-top">
-              <span class="metric-label">正文内存管理</span>
-              <span class="metric-tag">即时回收</span>
+              <span class="metric-label">正文与缓存管理</span>
+              <span class="metric-tag">SQLite WAL</span>
             </div>
             <div class="metric-value">
               <span class="metric-num metric-num-text">按需加载</span>
             </div>
             <div class="metric-compare" aria-hidden="true">
               <div class="memory-flow">
-                <span class="memory-step">&gt; 24 KB 独立缓存</span>
+                <span class="memory-step">zlib 压缩存储</span>
                 <span class="memory-arrow">→</span>
-                <span class="memory-step is-active">切换即释放</span>
+                <span class="memory-step is-active">256 桶去重按需读</span>
               </div>
             </div>
-            <p class="metric-note">大容量富文本 HTML 正文独立按需加载，切换邮件后即刻释放内存，久用依旧轻快。</p>
+            <p class="metric-note">纯 Go SQLite（WAL + FTS5）持久化缓存，HTML 正文经 zlib 压缩按需读取，内嵌图 256 桶去重存储。</p>
           </article>
         </div>
       </div>
@@ -625,7 +625,7 @@
           <div class="release-status-left">
             <span class="release-dot" aria-hidden="true"></span>
             <span>最新版本</span>
-            <strong class="release-tag-text" data-release-version>v0.1.5</strong>
+            <strong class="release-tag-text" data-release-version>v0.1.7</strong>
             <span class="release-date" id="release-date"></span>
           </div>
           <a
@@ -654,11 +654,11 @@
             </div>
             <h3 class="download-title">macOS Apple Silicon</h3>
             <p class="download-subtitle">适用于 M1 / M2 / M3 / M4 芯片，macOS 13.0 及以上</p>
-            <code class="download-filename" data-asset-name="mac-arm64">plume-0.1.5-arm64.dmg</code>
+            <code class="download-filename" data-asset-name="mac-arm64">plume-0.1.7-arm64.dmg</code>
             <a
               class="btn btn-md btn-primary download-action"
               data-asset-link="mac-arm64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.5/plume-0.1.5-arm64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.7/plume-0.1.7-arm64.dmg"
             >
               下载 DMG 安装包
             </a>
@@ -675,11 +675,11 @@
             </div>
             <h3 class="download-title">macOS Intel</h3>
             <p class="download-subtitle">适用于 Intel x86_64 处理器，macOS 13.0 及以上</p>
-            <code class="download-filename" data-asset-name="mac-amd64">plume-0.1.5-amd64.dmg</code>
+            <code class="download-filename" data-asset-name="mac-amd64">plume-0.1.7-amd64.dmg</code>
             <a
               class="btn btn-md btn-secondary download-action"
               data-asset-link="mac-amd64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.5/plume-0.1.5-amd64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.7/plume-0.1.7-amd64.dmg"
             >
               下载 DMG 安装包
             </a>
@@ -696,11 +696,11 @@
             </div>
             <h3 class="download-title">Windows 64 位</h3>
             <p class="download-subtitle">适用于 Windows amd64 桌面环境，标准安装程序</p>
-            <code class="download-filename" data-asset-name="win-amd64">plume-setup-0.1.5-amd64.exe</code>
+            <code class="download-filename" data-asset-name="win-amd64">plume-setup-0.1.7-amd64.exe</code>
             <a
               class="btn btn-md btn-secondary download-action"
               data-asset-link="win-amd64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.5/plume-setup-0.1.5-amd64.exe"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.7/plume-setup-0.1.7-amd64.exe"
             >
               下载安装程序
             </a>
