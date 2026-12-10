@@ -7,7 +7,7 @@
   'use strict';
 
   var REPO = 'KevinXC5/plume';
-  var FALLBACK_VERSION = '0.1.7';
+  var FALLBACK_VERSION = '0.1.12';
   var FALLBACK_TAG = 'v' + FALLBACK_VERSION;
   var RELEASES_LATEST_PAGE = 'https://github.com/' + REPO + '/releases/latest';
   var RELEASES_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
@@ -667,7 +667,7 @@
     } else {
       heroBtn.setAttribute('href', releaseState.assets['mac-arm64'].url);
       heroLabel.textContent = '下载 macOS Apple Silicon 版';
-      heroMeta.textContent = releaseState.tag + ' · 7.3 MB · macOS 13.0+';
+      heroMeta.textContent = releaseState.tag + ' · 7.6 MB · macOS 13.0+';
     }
   }
 

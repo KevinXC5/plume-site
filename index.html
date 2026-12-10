@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plume — 轻盈如羽，信达瞬息</title>
-  <meta name="description" content="Plume 是一款基于 Go 与 MyGo 构建的开源原生桌面邮件客户端，告别 Electron 与 Tauri 套壳，不依赖 Chromium 与系统 WebView，支持 macOS 与 Windows，轻盈流畅、静置零耗电。">
+  <meta name="description" content="Plume 是一款基于 Go 与 MyGo 构建的开源原生桌面邮件客户端，告别 Electron 与 Tauri 套壳，支持 macOS 与 Windows，轻盈流畅、静置零耗电。">
   <meta name="theme-color" content="#fbfbfd" id="meta-theme-color">
   <meta property="og:title" content="Plume — 轻盈如羽，信达瞬息">
-  <meta property="og:description" content="纯 Go 与 MyGo 原生渲染的桌面邮件客户端，告别 Electron 与 Tauri 套壳，安装包仅 7.3 MB，静置 0.0% CPU 占用。">
+  <meta property="og:description" content="纯 Go 与 MyGo 原生渲染的桌面邮件客户端，告别 Electron 与 Tauri 套壳，安装包仅 7.6 MB，静置 0.0% CPU 占用。">
   <meta property="og:image" content="./assets/screenshots/plume-light-home.png">
   <meta property="og:type" content="website">
 
@@ -135,14 +135,14 @@
           </h1>
 
           <p class="hero-subtitle hero-stagger" style="--stagger: 2;">
-            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳，不依赖 Chromium 与系统 WebView。安装包仅 7.3 MB，静置零 CPU 占用，让收发、多选整理与富文本回复回归纯粹顺滑。
+            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳。安装包仅 7.6 MB，静置零 CPU 占用，让收发、多选整理、自动归类与富文本回复回归纯粹顺滑。
           </p>
 
           <div class="hero-cta-group hero-stagger" style="--stagger: 3;">
             <a
               class="btn btn-lg btn-primary hero-download-btn"
               id="hero-download-btn"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.7/plume-0.1.7-arm64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.12/plume-0.1.12-arm64.dmg"
             >
               <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.2V12.6M10 12.6L6.4 9M10 12.6L13.6 9M4 15.8H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -164,7 +164,7 @@
           </div>
 
           <div class="hero-meta hero-stagger" style="--stagger: 4;" id="hero-meta">
-            <span id="hero-meta-spec">v0.1.7 · 7.3 MB · macOS 13.0+</span>
+            <span id="hero-meta-spec">v0.1.12 · 7.6 MB · macOS 13.0+</span>
             <span class="meta-dot" aria-hidden="true"></span>
             <a href="#download" class="meta-link">其他平台与架构</a>
           </div>
@@ -521,11 +521,11 @@
           <span class="bench-env-label">实测环境</span>
           <span class="bench-env-item">Apple Silicon Mac</span>
           <span class="meta-dot" aria-hidden="true"></span>
-          <span class="bench-env-item">4 个真实 IMAP 邮箱</span>
+          <span class="bench-env-item">3 个真实 IMAP 邮箱</span>
           <span class="meta-dot" aria-hidden="true"></span>
-          <span class="bench-env-item">350+ 封邮件</span>
+          <span class="bench-env-item">1,700+ 封邮件</span>
           <span class="meta-dot" aria-hidden="true"></span>
-          <span class="bench-env-item">112 封含内嵌图片 HTML 邮件</span>
+          <span class="bench-env-item">450+ 张内嵌大图</span>
         </div>
 
         <div class="metrics-grid" id="metrics-grid">
@@ -535,7 +535,7 @@
               <span class="metric-tag">macOS DMG</span>
             </div>
             <div class="metric-value">
-              <span class="metric-num" data-count-to="7.3" data-count-decimals="1">7.3</span><span class="metric-unit">MB</span>
+              <span class="metric-num" data-count-to="7.6" data-count-decimals="1">7.6</span><span class="metric-unit">MB</span>
             </div>
             <div class="metric-compare" aria-hidden="true">
               <div class="compare-row">
@@ -547,7 +547,7 @@
                 <div class="compare-track"><span class="compare-bar" style="--bar: 92%;"></span></div>
               </div>
             </div>
-            <p class="metric-note">单一原生二进制封装，不含 Chromium 与 WebView 套壳冗余，数秒即可下载完成。</p>
+            <p class="metric-note">单一原生二进制封装，不含 Chromium 冗余内核，数秒即可下载完成。</p>
           </article>
 
           <article class="metric-card reveal" style="--reveal-delay: 70ms;" data-spotlight>
@@ -571,22 +571,22 @@
           <article class="metric-card reveal" style="--reveal-delay: 140ms;" data-spotlight>
             <div class="metric-top">
               <span class="metric-label">物理内存占用</span>
-              <span class="metric-tag">4 邮箱实测</span>
+              <span class="metric-tag">3 邮箱实测</span>
             </div>
             <div class="metric-value">
-              <span class="metric-num" data-count-to="169" data-count-decimals="0">169</span><span class="metric-unit">MB</span>
+              <span class="metric-num" data-count-to="150" data-count-decimals="0">150</span><span class="metric-unit">MB</span>
             </div>
             <div class="metric-compare" aria-hidden="true">
               <div class="compare-row">
                 <span class="compare-name is-plume">Plume</span>
-                <div class="compare-track"><span class="compare-bar is-plume" style="--bar: 26%;"></span></div>
+                <div class="compare-track"><span class="compare-bar is-plume" style="--bar: 23%;"></span></div>
               </div>
               <div class="compare-row">
                 <span class="compare-name">浏览器内核</span>
                 <div class="compare-track"><span class="compare-bar" style="--bar: 88%;"></span></div>
               </div>
             </div>
-            <p class="metric-note">已包含 Retina 高分屏窗口表面与原生 HTML 邮件视图，长期运行内存依然平稳克制。</p>
+            <p class="metric-note">虚拟滚动列表与 96 MB Go 堆软上限，HTML 视图按需创建并在窗口隐藏时自动休眠释放。</p>
           </article>
 
           <article class="metric-card reveal" style="--reveal-delay: 210ms;" data-spotlight>
@@ -625,7 +625,7 @@
           <div class="release-status-left">
             <span class="release-dot" aria-hidden="true"></span>
             <span>最新版本</span>
-            <strong class="release-tag-text" data-release-version>v0.1.7</strong>
+            <strong class="release-tag-text" data-release-version>v0.1.12</strong>
             <span class="release-date" id="release-date"></span>
           </div>
           <a
@@ -654,11 +654,11 @@
             </div>
             <h3 class="download-title">macOS Apple Silicon</h3>
             <p class="download-subtitle">适用于 M1 / M2 / M3 / M4 芯片，macOS 13.0 及以上</p>
-            <code class="download-filename" data-asset-name="mac-arm64">plume-0.1.7-arm64.dmg</code>
+            <code class="download-filename" data-asset-name="mac-arm64">plume-0.1.12-arm64.dmg</code>
             <a
               class="btn btn-md btn-primary download-action"
               data-asset-link="mac-arm64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.7/plume-0.1.7-arm64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.12/plume-0.1.12-arm64.dmg"
             >
               下载 DMG 安装包
             </a>
@@ -675,11 +675,11 @@
             </div>
             <h3 class="download-title">macOS Intel</h3>
             <p class="download-subtitle">适用于 Intel x86_64 处理器，macOS 13.0 及以上</p>
-            <code class="download-filename" data-asset-name="mac-amd64">plume-0.1.7-amd64.dmg</code>
+            <code class="download-filename" data-asset-name="mac-amd64">plume-0.1.12-amd64.dmg</code>
             <a
               class="btn btn-md btn-secondary download-action"
               data-asset-link="mac-amd64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.7/plume-0.1.7-amd64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.12/plume-0.1.12-amd64.dmg"
             >
               下载 DMG 安装包
             </a>
@@ -696,11 +696,11 @@
             </div>
             <h3 class="download-title">Windows 64 位</h3>
             <p class="download-subtitle">适用于 Windows amd64 桌面环境，标准安装程序</p>
-            <code class="download-filename" data-asset-name="win-amd64">plume-setup-0.1.7-amd64.exe</code>
+            <code class="download-filename" data-asset-name="win-amd64">plume-setup-0.1.12-amd64.exe</code>
             <a
               class="btn btn-md btn-secondary download-action"
               data-asset-link="win-amd64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.7/plume-setup-0.1.7-amd64.exe"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.12/plume-setup-0.1.12-amd64.exe"
             >
               下载安装程序
             </a>
