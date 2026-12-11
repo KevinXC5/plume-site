@@ -135,14 +135,14 @@
           </h1>
 
           <p class="hero-subtitle hero-stagger" style="--stagger: 2;">
-            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳。安装包仅 7.6 MB，静置零 CPU 占用，让收发、多选整理、自动归类与富文本回复回归纯粹顺滑。
+            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳。安装包仅 7.6 MB，静置零 CPU 占用，内置<strong>经典简约</strong>与<strong>锤子 OS 轻拟物</strong>双界面风格，让收发、整理与阅读回归纯粹顺滑。
           </p>
 
           <div class="hero-cta-group hero-stagger" style="--stagger: 3;">
             <a
               class="btn btn-lg btn-primary hero-download-btn"
               id="hero-download-btn"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.12/plume-0.1.12-arm64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.13/plume-0.1.13-arm64.dmg"
             >
               <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.2V12.6M10 12.6L6.4 9M10 12.6L13.6 9M4 15.8H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -164,38 +164,59 @@
           </div>
 
           <div class="hero-meta hero-stagger" style="--stagger: 4;" id="hero-meta">
-            <span id="hero-meta-spec">v0.1.12 · 7.6 MB · macOS 13.0+</span>
+            <span id="hero-meta-spec">v0.1.13 · 7.6 MB · macOS 13.0+</span>
             <span class="meta-dot" aria-hidden="true"></span>
             <a href="#download" class="meta-link">其他平台与架构</a>
           </div>
         </div>
 
-        <!-- 交互式主界面预览舞台（滚动 3D 展开 + 指针微倾 + Magic Move 切换） -->
+        <!-- 交互式主界面预览舞台（滚动 3D 展开 + 指针微倾 + 双维度 Magic Move 切换） -->
         <div class="hero-stage hero-stagger" style="--stagger: 5;">
           <div class="stage-toolbar">
-            <div class="segmented-control" id="preview-segmented" role="tablist" aria-label="预览界面外观">
-              <span class="segment-indicator" id="preview-segment-indicator" aria-hidden="true"></span>
-              <button
-                type="button"
-                class="segmented-btn is-active"
-                id="preview-mode-light"
-                role="tab"
-                aria-selected="true"
-                data-preview-mode="light"
-              >浅色外观</button>
-              <button
-                type="button"
-                class="segmented-btn"
-                id="preview-mode-dark"
-                role="tab"
-                aria-selected="false"
-                data-preview-mode="dark"
-              >深色外观</button>
+            <div class="stage-controls">
+              <div class="segmented-control" id="style-segmented" role="tablist" aria-label="预览界面风格">
+                <span class="segment-indicator" id="style-segment-indicator" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="segmented-btn is-active"
+                  id="preview-style-classic"
+                  role="tab"
+                  aria-selected="true"
+                  data-preview-style="classic"
+                >经典简约</button>
+                <button
+                  type="button"
+                  class="segmented-btn"
+                  id="preview-style-smartisan"
+                  role="tab"
+                  aria-selected="false"
+                  data-preview-style="smartisan"
+                >锤子拟物 <span class="new-dot" aria-hidden="true"></span></button>
+              </div>
+              <div class="segmented-control" id="preview-segmented" role="tablist" aria-label="预览界面外观">
+                <span class="segment-indicator" id="preview-segment-indicator" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="segmented-btn is-active"
+                  id="preview-mode-light"
+                  role="tab"
+                  aria-selected="true"
+                  data-preview-mode="light"
+                >浅色外观</button>
+                <button
+                  type="button"
+                  class="segmented-btn"
+                  id="preview-mode-dark"
+                  role="tab"
+                  aria-selected="false"
+                  data-preview-mode="dark"
+                >深色外观</button>
+              </div>
             </div>
-            <span class="stage-caption" id="hero-stage-caption">三栏极简布局 · 顶栏一键多选与 ⌘A 全选 · 即时发件人聚合</span>
+            <span class="stage-caption" id="hero-stage-caption">经典简约浅色 · 三栏极简布局 · 即时发件人聚合</span>
           </div>
 
-          <div class="window-showcase" id="hero-showcase" data-preview="light">
+          <div class="window-showcase" id="hero-showcase" data-preview="light" data-preview-style="classic">
             <div class="window-stage-glow" aria-hidden="true"></div>
             <div class="window-stage-3d" id="hero-stage-3d">
               <button
@@ -206,21 +227,43 @@
               >
                 <span class="window-stage-sheen" aria-hidden="true"></span>
                 <img
-                  class="window-shot window-shot-light is-visible"
-                  id="hero-shot-light"
+                  class="window-shot is-visible"
+                  id="hero-shot-classic-light"
+                  data-hero-shot="classic-light"
                   src="./assets/screenshots/plume-light-home.png"
-                  alt="Plume 浅色主界面：三栏布局、多账号标签、聚合提示与清晰邮件阅读区"
+                  alt="Plume 经典简约浅色主界面：三栏布局、多账号标签、聚合提示与清晰邮件阅读区"
                   width="2880"
                   height="2000"
                   fetchpriority="high"
                 >
                 <img
-                  class="window-shot window-shot-dark"
-                  id="hero-shot-dark"
+                  class="window-shot"
+                  id="hero-shot-classic-dark"
+                  data-hero-shot="classic-dark"
                   src="./assets/screenshots/plume-dark-home.png"
-                  alt="Plume 深色主界面：发件人聚合视图、手风琴折叠行与深色折角附件卡片"
+                  alt="Plume 经典简约深色主界面：发件人聚合视图、手风琴折叠行与深色折角附件卡片"
                   width="2880"
                   height="2000"
+                >
+                <img
+                  class="window-shot"
+                  id="hero-shot-smartisan-light"
+                  data-hero-shot="smartisan-light"
+                  src="./assets/screenshots/plume-smartisan-light-home.png"
+                  alt="Plume 锤子 OS 轻拟物浅色主界面：暖象牙压纹、工业蓝立体按键、微凹搜索槽与精工铭牌"
+                  width="2880"
+                  height="2000"
+                  decoding="async"
+                >
+                <img
+                  class="window-shot"
+                  id="hero-shot-smartisan-dark"
+                  data-hero-shot="smartisan-dark"
+                  src="./assets/screenshots/plume-smartisan-dark-home.png"
+                  alt="Plume 锤子 OS 轻拟物深色主界面：纯正炭黑拉丝压纹、阳极氧化倒角描边与精工按键"
+                  width="2880"
+                  height="2000"
+                  decoding="async"
                 >
                 <span class="zoom-hint" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none">
@@ -318,6 +361,23 @@
                 内置 Gmail、QQ 邮箱、网易 163、iCloud 与自定义 IMAP/SMTP 快捷配置，全目录 UID 轻量增量同步配合 SQLite 离线缓存，多账号如一处流畅协作。
               </p>
             </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="feature-panel"
+              data-feature="smartisan"
+            >
+              <div class="feature-tab-head">
+                <span class="feature-tab-index">05</span>
+                <h3 class="feature-tab-title">锤子 OS 轻拟物双风格</h3>
+              </div>
+              <p class="feature-tab-text">
+                默认保持经典简约气质，同时内置完整打磨的锤子 OS 轻拟物主题：暖象牙压纹与炭黑拉丝、微凹输入槽、微凸键帽、铭牌标签与发光蓝灯拨动开关，一键可视化切换。
+              </p>
+            </button>
           </div>
 
           <div class="feature-stage" id="feature-panel" role="tabpanel">
@@ -359,6 +419,15 @@
                 data-feature-shot="accounts"
                 src="./assets/screenshots/plume-accounts-dialog.png"
                 alt="Plume 五合一邮箱账号管理弹窗"
+                width="2880"
+                height="2000"
+                decoding="async"
+              >
+              <img
+                class="feature-shot"
+                data-feature-shot="smartisan"
+                src="./assets/screenshots/plume-smartisan-settings.png"
+                alt="Plume 锤子 OS 轻拟物与经典简约双风格可视化预览切换"
                 width="2880"
                 height="2000"
                 decoding="async"
@@ -625,7 +694,7 @@
           <div class="release-status-left">
             <span class="release-dot" aria-hidden="true"></span>
             <span>最新版本</span>
-            <strong class="release-tag-text" data-release-version>v0.1.12</strong>
+            <strong class="release-tag-text" data-release-version>v0.1.13</strong>
             <span class="release-date" id="release-date"></span>
           </div>
           <a
@@ -654,11 +723,11 @@
             </div>
             <h3 class="download-title">macOS Apple Silicon</h3>
             <p class="download-subtitle">适用于 M1 / M2 / M3 / M4 芯片，macOS 13.0 及以上</p>
-            <code class="download-filename" data-asset-name="mac-arm64">plume-0.1.12-arm64.dmg</code>
+            <code class="download-filename" data-asset-name="mac-arm64">plume-0.1.13-arm64.dmg</code>
             <a
               class="btn btn-md btn-primary download-action"
               data-asset-link="mac-arm64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.12/plume-0.1.12-arm64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.13/plume-0.1.13-arm64.dmg"
             >
               下载 DMG 安装包
             </a>
@@ -675,11 +744,11 @@
             </div>
             <h3 class="download-title">macOS Intel</h3>
             <p class="download-subtitle">适用于 Intel x86_64 处理器，macOS 13.0 及以上</p>
-            <code class="download-filename" data-asset-name="mac-amd64">plume-0.1.12-amd64.dmg</code>
+            <code class="download-filename" data-asset-name="mac-amd64">plume-0.1.13-amd64.dmg</code>
             <a
               class="btn btn-md btn-secondary download-action"
               data-asset-link="mac-amd64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.12/plume-0.1.12-amd64.dmg"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.13/plume-0.1.13-amd64.dmg"
             >
               下载 DMG 安装包
             </a>
@@ -696,11 +765,11 @@
             </div>
             <h3 class="download-title">Windows 64 位</h3>
             <p class="download-subtitle">适用于 Windows amd64 桌面环境，标准安装程序</p>
-            <code class="download-filename" data-asset-name="win-amd64">plume-setup-0.1.12-amd64.exe</code>
+            <code class="download-filename" data-asset-name="win-amd64">plume-setup-0.1.13-amd64.exe</code>
             <a
               class="btn btn-md btn-secondary download-action"
               data-asset-link="win-amd64"
-              href="https://github.com/KevinXC5/plume/releases/download/v0.1.12/plume-setup-0.1.12-amd64.exe"
+              href="https://github.com/KevinXC5/plume/releases/download/v0.1.13/plume-setup-0.1.13-amd64.exe"
             >
               下载安装程序
             </a>

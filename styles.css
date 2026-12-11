@@ -782,6 +782,24 @@ html[data-theme="dark"] .theme-icon-moon {
   z-index: 3;
 }
 
+.stage-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.new-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.72);
+  vertical-align: middle;
+}
+
 .segmented-control {
   position: relative;
   display: inline-flex;

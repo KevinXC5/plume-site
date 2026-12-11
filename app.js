@@ -7,11 +7,25 @@
   'use strict';
 
   var REPO = 'KevinXC5/plume';
-  var FALLBACK_VERSION = '0.1.12';
+  var FALLBACK_VERSION = '0.1.13';
   var FALLBACK_TAG = 'v' + FALLBACK_VERSION;
   var RELEASES_LATEST_PAGE = 'https://github.com/' + REPO + '/releases/latest';
   var RELEASES_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
   var THEME_STORAGE_KEY = 'plume-theme';
+
+  var HERO_CAPTIONS = {
+    'classic-light': '经典简约浅色 · 三栏极简布局 · 即时发件人聚合',
+    'classic-dark': '经典简约深色 · 发件人聚合视图 · 深色折角附件',
+    'smartisan-light': '锤子 OS 轻拟物浅色 · 暖象牙压纹 · 微凹输入槽与实体键帽',
+    'smartisan-dark': '锤子 OS 轻拟物深色 · 中性炭黑拉丝 · 阳极氧化倒角描边'
+  };
+
+  var HERO_LIGHTBOX_CAPTIONS = {
+    'classic-light': 'Plume 经典简约 · 浅色主界面',
+    'classic-dark': 'Plume 经典简约 · 深色主界面',
+    'smartisan-light': 'Plume 锤子 OS 轻拟物 · 浅色主界面',
+    'smartisan-dark': 'Plume 锤子 OS 轻拟物 · 深色主界面'
+  };
 
   var FEATURE_META = {
     aggregate: {
@@ -29,16 +43,23 @@
     accounts: {
       caption: '五合一多邮箱账号管理与全目录 UID 轻量增量同步',
       pills: ['Gmail / QQ / 163 / iCloud', '全目录 UID 轻量增量同步', 'SQLite WAL + FTS5 离线缓存']
+    },
+    smartisan: {
+      caption: '锤子 OS 轻拟物与经典简约双风格可视化实时切换',
+      pills: ['暖象牙压纹与炭黑拉丝', '微凹输入槽与实体微凸键帽', '标志性发光蓝灯拨动开关']
     }
   };
 
   var releaseState = buildReleaseState(FALLBACK_TAG, []);
   var detectedPlatform = 'mac-arm64';
   var userOverrodeHeroPreview = false;
+  var heroPreviewMode = 'light';
+  var heroPreviewStyle = 'classic';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 滑块同步回调引用（用于窗口缩放时统一重算）
   var syncPreviewIndicator = function () {};
+  var syncStyleIndicator = function () {};
   var syncFeatureIndicator = function () {};
   var syncActiveNavIndicator = function () {};
 
@@ -119,51 +140,74 @@
     }
   }
 
-  // 切换 Hero 主界面浅色 / 深色预览并推动 Magic Move 胶囊
-  function setHeroPreviewMode(mode, isUserAction) {
-    var normalized = mode === 'dark' ? 'dark' : 'light';
-    if (isUserAction) {
-      userOverrodeHeroPreview = true;
-    }
-
+  // 统一同步 Hero 主界面截图（风格 × 明暗双维度）与双 Magic Move 胶囊
+  function renderHeroPreview() {
+    var key = heroPreviewStyle + '-' + heroPreviewMode;
     var showcase = document.getElementById('hero-showcase');
-    var lightShot = document.getElementById('hero-shot-light');
-    var darkShot = document.getElementById('hero-shot-dark');
     var caption = document.getElementById('hero-stage-caption');
 
-    if (showcase) showcase.setAttribute('data-preview', normalized);
-    if (lightShot) lightShot.classList.toggle('is-visible', normalized === 'light');
-    if (darkShot) darkShot.classList.toggle('is-visible', normalized === 'dark');
+    if (showcase) {
+      showcase.setAttribute('data-preview', heroPreviewMode);
+      showcase.setAttribute('data-preview-style', heroPreviewStyle);
+    }
 
-    if (caption) {
-      caption.textContent = normalized === 'dark'
-        ? '深色语义色板 · 发件人聚合视图 · 顶栏多选与深色折角附件'
-        : '三栏极简布局 · 顶栏一键多选与 ⌘A 全选 · 即时发件人聚合';
+    document.querySelectorAll('[data-hero-shot]').forEach(function (img) {
+      img.classList.toggle('is-visible', img.dataset.heroShot === key);
+    });
+
+    if (caption && HERO_CAPTIONS[key]) {
+      caption.textContent = HERO_CAPTIONS[key];
     }
 
     document.querySelectorAll('[data-preview-mode]').forEach(function (btn) {
-      var active = btn.dataset.previewMode === normalized;
+      var active = btn.dataset.previewMode === heroPreviewMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    document.querySelectorAll('[data-preview-style]').forEach(function (btn) {
+      var active = btn.dataset.previewStyle === heroPreviewStyle;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
 
     syncPreviewIndicator();
+    syncStyleIndicator();
   }
 
-  // 初始化 Hero 浅深分段器的 Magic Move 滑块
+  // 切换 Hero 主界面浅色 / 深色预览
+  function setHeroPreviewMode(mode, isUserAction) {
+    heroPreviewMode = mode === 'dark' ? 'dark' : 'light';
+    if (isUserAction) {
+      userOverrodeHeroPreview = true;
+    }
+    renderHeroPreview();
+  }
+
+  // 切换 Hero 主界面风格（经典简约 / 锤子拟物）
+  function setHeroPreviewStyle(style) {
+    heroPreviewStyle = style === 'smartisan' ? 'smartisan' : 'classic';
+    renderHeroPreview();
+  }
+
+  // 初始化 Hero 浅深与风格双分段器的 Magic Move 滑块
   function initPreviewSegmentedIndicator() {
-    var control = document.getElementById('preview-segmented');
-    var indicator = document.getElementById('preview-segment-indicator');
-    if (!control || !indicator) return;
+    function bindSegmented(controlId, indicatorId) {
+      var control = document.getElementById(controlId);
+      var indicator = document.getElementById(indicatorId);
+      if (!control || !indicator) return function () {};
+      return function () {
+        var activeBtn = control.querySelector('.segmented-btn.is-active');
+        if (!activeBtn) return;
+        indicator.style.width = activeBtn.offsetWidth + 'px';
+        indicator.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, 0, 0)';
+      };
+    }
 
-    syncPreviewIndicator = function () {
-      var activeBtn = control.querySelector('.segmented-btn.is-active');
-      if (!activeBtn) return;
-      indicator.style.width = activeBtn.offsetWidth + 'px';
-      indicator.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, 0, 0)';
-    };
-
+    syncPreviewIndicator = bindSegmented('preview-segmented', 'preview-segment-indicator');
+    syncStyleIndicator = bindSegmented('style-segmented', 'style-segment-indicator');
     syncPreviewIndicator();
+    syncStyleIndicator();
   }
 
   // 初始化顶部导航栏 Magic Move 胶囊（悬停跟随 + 滚动高亮）
@@ -729,11 +773,10 @@
 
     if (heroTrigger) {
       heroTrigger.addEventListener('click', function () {
-        var showcase = document.getElementById('hero-showcase');
-        var mode = showcase && showcase.getAttribute('data-preview') === 'dark' ? 'dark' : 'light';
-        var shot = document.getElementById(mode === 'dark' ? 'hero-shot-dark' : 'hero-shot-light');
+        var key = heroPreviewStyle + '-' + heroPreviewMode;
+        var shot = document.getElementById('hero-shot-' + key);
         if (shot) {
-          openLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), mode === 'dark' ? 'Plume 深色外观主界面' : 'Plume 浅色外观主界面');
+          openLightbox(shot.getAttribute('src'), shot.getAttribute('alt'), HERO_LIGHTBOX_CAPTIONS[key] || shot.getAttribute('alt'));
         }
       });
     }
@@ -825,6 +868,12 @@
       });
     });
 
+    document.querySelectorAll('[data-preview-style]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setHeroPreviewStyle(btn.dataset.previewStyle);
+      });
+    });
+
     // 窗口缩放时平滑重算全部 Magic Move 滑块位置
     var resizeRaf = 0;
     window.addEventListener('resize', function () {
@@ -832,6 +881,7 @@
       resizeRaf = requestAnimationFrame(function () {
         resizeRaf = 0;
         syncPreviewIndicator();
+        syncStyleIndicator();
         syncFeatureIndicator();
         syncActiveNavIndicator();
       });
