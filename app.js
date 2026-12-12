@@ -7,8 +7,6 @@
   'use strict';
 
   var REPO = 'KevinXC5/plume';
-  var FALLBACK_VERSION = '0.1.13';
-  var FALLBACK_TAG = 'v' + FALLBACK_VERSION;
   var RELEASES_LATEST_PAGE = 'https://github.com/' + REPO + '/releases/latest';
   var RELEASES_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
   var THEME_STORAGE_KEY = 'plume-theme';
@@ -50,7 +48,7 @@
     }
   };
 
-  var releaseState = buildReleaseState(FALLBACK_TAG, []);
+  var releaseState = buildReleaseState();
   var detectedPlatform = 'mac-arm64';
   var userOverrodeHeroPreview = false;
   var heroPreviewMode = 'light';
@@ -63,16 +61,10 @@
   var syncFeatureIndicator = function () {};
   var syncActiveNavIndicator = function () {};
 
-  // 根据版本与资产列表构造下载映射，缺失时平滑回退至规范直链或 Releases 页面
+  // 只有 API 实际返回的资产才使用直链，其他情况回退到发布页
   function buildReleaseState(tagName, assets, publishedAt, htmlUrl) {
-    var cleanTag = (tagName || FALLBACK_TAG).trim();
-    var ver = cleanTag.replace(/^v/i, '');
-    var expectedNames = {
-      'mac-arm64': 'plume-' + ver + '-arm64.dmg',
-      'mac-amd64': 'plume-' + ver + '-amd64.dmg',
-      'win-amd64': 'plume-setup-' + ver + '-amd64.exe'
-    };
-
+    var cleanTag = (tagName || '').trim();
+    var releaseUrl = htmlUrl || RELEASES_LATEST_PAGE;
     var assetMap = {};
     if (Array.isArray(assets) && assets.length > 0) {
       assets.forEach(function (asset) {
@@ -88,23 +80,16 @@
       });
     }
 
-    var fallbackBase = 'https://github.com/' + REPO + '/releases/download/' + cleanTag + '/';
     ['mac-arm64', 'mac-amd64', 'win-amd64'].forEach(function (key) {
       if (!assetMap[key]) {
-        assetMap[key] = {
-          name: expectedNames[key],
-          url: Array.isArray(assets) && assets.length > 0
-            ? (htmlUrl || RELEASES_LATEST_PAGE)
-            : (fallbackBase + expectedNames[key])
-        };
+        assetMap[key] = { name: '', url: releaseUrl };
       }
     });
 
     return {
       tag: cleanTag,
-      version: ver,
       publishedAt: publishedAt || '',
-      htmlUrl: htmlUrl || RELEASES_LATEST_PAGE,
+      htmlUrl: releaseUrl,
       assets: assetMap
     };
   }
@@ -653,7 +638,7 @@
   // 将当前版本和识别到的平台同步到 Hero CTA 与多平台下载卡片
   function renderDownloadUI() {
     document.querySelectorAll('[data-release-version]').forEach(function (el) {
-      el.textContent = releaseState.tag;
+      el.textContent = releaseState.tag || '见 GitHub';
     });
 
     var notesLink = document.getElementById('release-notes-link');
@@ -675,8 +660,13 @@
       var linkEl = document.querySelector('[data-asset-link="' + key + '"]');
       var cardEl = document.querySelector('[data-platform-card="' + key + '"]');
 
-      if (nameEl && asset) nameEl.textContent = asset.name;
-      if (linkEl && asset) linkEl.setAttribute('href', asset.url);
+      if (nameEl && asset) nameEl.textContent = asset.name || '安装包见发布页';
+      if (linkEl && asset) {
+        linkEl.setAttribute('href', asset.url);
+        linkEl.textContent = asset.name
+          ? (key === 'win-amd64' ? '下载安装程序' : '下载 DMG 安装包')
+          : '前往发布页下载';
+      }
 
       if (cardEl) {
         var isRec = detectedPlatform === key || (detectedPlatform !== 'mac-amd64' && detectedPlatform !== 'win-amd64' && key === 'mac-arm64');
@@ -696,22 +686,26 @@
 
     if (!heroBtn || !heroLabel || !heroMeta) return;
 
-    if (detectedPlatform === 'mac-amd64') {
-      heroBtn.setAttribute('href', releaseState.assets['mac-amd64'].url);
-      heroLabel.textContent = '下载 macOS Intel 版';
-      heroMeta.textContent = releaseState.tag + ' · macOS 13.0+ Intel x86_64';
-    } else if (detectedPlatform === 'win-amd64') {
-      heroBtn.setAttribute('href', releaseState.assets['win-amd64'].url);
-      heroLabel.textContent = '下载 Windows 版';
-      heroMeta.textContent = releaseState.tag + ' · Windows 64 位安装程序';
-    } else if (detectedPlatform === 'mobile' || detectedPlatform === 'other') {
+    var versionPrefix = releaseState.tag ? releaseState.tag + ' · ' : '';
+    if (detectedPlatform === 'mobile' || detectedPlatform === 'other') {
       heroBtn.setAttribute('href', '#download');
       heroLabel.textContent = '获取桌面端 Plume';
-      heroMeta.textContent = releaseState.tag + ' · 支持 macOS 与 Windows';
+      heroMeta.textContent = versionPrefix + '支持 macOS 与 Windows';
+      return;
+    }
+
+    var heroAsset = releaseState.assets[detectedPlatform];
+    heroBtn.setAttribute('href', heroAsset.url);
+
+    if (detectedPlatform === 'mac-amd64') {
+      heroLabel.textContent = heroAsset.name ? '下载 macOS Intel 版' : '前往 GitHub 下载';
+      heroMeta.textContent = versionPrefix + 'macOS 13.0+ Intel x86_64';
+    } else if (detectedPlatform === 'win-amd64') {
+      heroLabel.textContent = heroAsset.name ? '下载 Windows 版' : '前往 GitHub 下载';
+      heroMeta.textContent = versionPrefix + 'Windows 64 位安装程序';
     } else {
-      heroBtn.setAttribute('href', releaseState.assets['mac-arm64'].url);
-      heroLabel.textContent = '下载 macOS Apple Silicon 版';
-      heroMeta.textContent = releaseState.tag + ' · 7.6 MB · macOS 13.0+';
+      heroLabel.textContent = heroAsset.name ? '下载 macOS Apple Silicon 版' : '前往 GitHub 下载';
+      heroMeta.textContent = versionPrefix + 'macOS 13.0+';
     }
   }
 
@@ -736,7 +730,7 @@
         renderDownloadUI();
       })
       .catch(function () {
-        // 离线或受限于速率限制时静默使用回退版本
+        // 离线或受限于速率限制时静默保留发布页链接
       })
       .finally(function () {
         if (timer) clearTimeout(timer);
