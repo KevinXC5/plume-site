@@ -31,16 +31,16 @@
       pills: ['手风琴折叠行', 'PDF / XLS / PPT / ZIP 折角卡片', 'HTML 表格保真回复与签名分割线']
     },
     darkmode: {
-      caption: '深色外观、发件人一键聚合与快捷多选整理',
-      pills: ['发件人一键归拢', '顶栏一键多选与 ⌘A 全选', '废纸篓原目录还原']
+      caption: '可收起 52px 细图标侧栏、融体列表与深色外观',
+      pills: ['52px 细图标侧栏与分层微动效', '发件人头像开关与邮箱服务图标', '发件人一键聚合与多选整理']
     },
     ai: {
       caption: 'AI 智能摘要、上下文快捷回复与可搜索模型选择器',
-      pills: ['自然段落摘要', '全量模型拉取与实时搜索单选', 'DeepSeek / OpenAI / 通义千问 / Ollama']
+      pills: ['自然段落摘要与回复建议', '全量模型拉取与搜索单选', 'DeepSeek / OpenAI / 局域网 Ollama 直连']
     },
     accounts: {
-      caption: '五合一多邮箱账号管理与全目录 UID 轻量增量同步',
-      pills: ['Gmail / QQ / 163 / iCloud', '全目录 UID 轻量增量同步', 'SQLite WAL + FTS5 离线缓存']
+      caption: '六合一多邮箱管理、Outlook OAuth2 与独立网络代理',
+      pills: ['Gmail / Outlook OAuth2 / QQ / 163 / iCloud', '自定义加密方式与 HTTP/SOCKS5 代理', 'SQLite WAL + FTS5 离线缓存']
     },
     smartisan: {
       caption: '锤子 OS 轻拟物与经典简约双风格可视化实时切换',

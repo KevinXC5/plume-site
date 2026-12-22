@@ -321,10 +321,10 @@
             >
               <div class="feature-tab-head">
                 <span class="feature-tab-index">02</span>
-                <h3 class="feature-tab-title">发件人聚合与深色美学</h3>
+                <h3 class="feature-tab-title">细图标侧栏与外观自定义</h3>
               </div>
               <p class="feature-tab-text">
-                一键归拢同一发件人的历史邮件，配合顶栏多选开关、⌘A 全选与废纸篓原目录还原；浅深外观遵循统一语义色板，夜间阅读通透护眼。
+                侧边栏支持一键收起为 52px 细图标栏（含分层动态图标与邮箱悬停选文件夹），支持隐藏发件人头像、切换邮箱服务图标与发件人聚合，浅深外观通透护眼。
               </p>
             </button>
 
@@ -341,7 +341,7 @@
                 <h3 class="feature-tab-title">AI 智能摘要与快捷回复</h3>
               </div>
               <p class="feature-tab-text">
-                提炼自然段落摘要并生成上下文回复建议；内置 DeepSeek、OpenAI、通义千问、智谱 GLM、OpenRouter 与本地 Ollama，支持全量模型拉取与可搜索单选。
+                提炼自然段落摘要并生成上下文回复建议；内置 DeepSeek、OpenAI、通义千问、智谱 GLM、OpenRouter 与本地 / 局域网 Ollama 模型直连，支持全量拉取与可搜索单选。
               </p>
             </button>
 
@@ -358,7 +358,7 @@
                 <h3 class="feature-tab-title">多邮箱统一收发管理</h3>
               </div>
               <p class="feature-tab-text">
-                内置 Gmail、QQ 邮箱、网易 163、iCloud 与自定义 IMAP/SMTP 快捷配置，全目录 UID 轻量增量同步配合 SQLite 离线缓存，多账号如一处流畅协作。
+                内置 Gmail、Outlook / Microsoft 365（OAuth2 PKCE + XOAUTH2）、QQ、163、iCloud 与自定义 IMAP/SMTP（支持独立加密方式与 HTTP/SOCKS5 网络代理），全目录增量同步配合 SQLite 离线缓存。
               </p>
             </button>
 
@@ -418,7 +418,7 @@
                 class="feature-shot"
                 data-feature-shot="accounts"
                 src="./assets/screenshots/plume-accounts-dialog.png"
-                alt="Plume 五合一邮箱账号管理弹窗"
+                alt="Plume 六合一多邮箱账号管理弹窗（支持 Gmail、Outlook OAuth2、QQ、163、iCloud 与自定义 IMAP）"
                 width="2880"
                 height="2000"
                 decoding="async"
@@ -508,10 +508,10 @@
                 <span class="keycap-plus">+</span>
                 <span class="keycap">K</span>
               </div>
-              <span class="command-hint-pill">快速跳转 · 切换账号 · 写邮件</span>
+              <span class="command-hint-pill">快速跳转 · 收起侧栏 · 联系人管理</span>
             </div>
-            <h3>全局命令面板</h3>
-            <p>随时按下快捷键唤起全局命令面板，快速切换账号、跳转目录、撰写新邮件或触发常用操作。</p>
+            <h3>命令面板与内置通讯录</h3>
+            <p>随时按 ⌘K 唤起命令面板或 ⌘\ 收起侧边栏；内置联系人管理自动收录往来地址，支持星标分组与写信补全。</p>
           </article>
 
           <article class="bento-card reveal" style="--reveal-delay: 240ms;" data-spotlight>
@@ -539,12 +539,12 @@
                 </svg>
               </div>
               <div class="security-tags">
-                <span class="security-tag">Keychain 加密</span>
+                <span class="security-tag">AES-256-GCM 保险箱</span>
                 <span class="security-tag security-tag-sig">Ed25519 验签</span>
               </div>
             </div>
-            <h3>钥匙串加密与签名更新</h3>
-            <p>凭据依托系统钥匙串安全存储；内置 Ed25519 签名校验的在线增量更新，升级轻快安心。</p>
+            <h3>本地加密保险箱与签名更新</h3>
+            <p>授权码、OAuth2 令牌、代理密码与 AI Key 经独立主密钥 AES-256-GCM 加密落盘；内置 Ed25519 验签在线增量更新。</p>
           </article>
         </div>
 
