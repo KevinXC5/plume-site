@@ -135,7 +135,7 @@
           </h1>
 
           <p class="hero-subtitle hero-stagger" style="--stagger: 2;">
-            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳。安装包仅 7.6 MB，静置零 CPU 占用，内置<strong>经典简约</strong>与<strong>锤子 OS 轻拟物</strong>双界面风格，让收发、整理与阅读回归纯粹顺滑。
+            专为 macOS 与 Windows 打造的原生桌面邮件客户端，告别 Electron 与 Tauri 套壳。安装包仅 7.6 MB，静置零 CPU 占用，内置<strong>经典简约</strong>与<strong>锤子 OS 轻拟物</strong>双界面风格，并提供可按需开启的<strong>本地 CLI</strong>，让本地 AI 安全高效地帮你自动整理邮件。
           </p>
 
           <div class="hero-cta-group hero-stagger" style="--stagger: 3;">
@@ -378,6 +378,23 @@
                 默认保持经典简约气质，同时内置完整打磨的锤子 OS 轻拟物主题：暖象牙压纹与炭黑拉丝、微凹输入槽、微凸键帽、铭牌标签与发光蓝灯拨动开关，一键可视化切换。
               </p>
             </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="feature-panel"
+              data-feature="cli"
+            >
+              <div class="feature-tab-head">
+                <span class="feature-tab-index">06</span>
+                <h3 class="feature-tab-title">本地 CLI 与 AI 邮件整理</h3>
+              </div>
+              <p class="feature-tab-text">
+                同单二进制内置 plume CLI，默认彻底关闭不监听端口、不建软链；按需开启「仅读取与同步」或「允许整理与建规则」即可让本地 AI 批量全量同步、归类移动并沉淀自动规则，严禁发信、草稿与永久删除。
+              </p>
+            </button>
           </div>
 
           <div class="feature-stage" id="feature-panel" role="tabpanel">
@@ -428,6 +445,15 @@
                 data-feature-shot="smartisan"
                 src="./assets/screenshots/plume-smartisan-settings.png"
                 alt="Plume 锤子 OS 轻拟物与经典简约双风格可视化预览切换"
+                width="2880"
+                height="2000"
+                decoding="async"
+              >
+              <img
+                class="feature-shot"
+                data-feature-shot="cli"
+                src="./assets/screenshots/plume-cli-settings.png"
+                alt="Plume 本地 CLI 分级权限控制页（默认彻底关闭、按需建链、关闭自动移除软链）"
                 width="2880"
                 height="2000"
                 decoding="async"
