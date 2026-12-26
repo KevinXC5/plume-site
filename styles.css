@@ -612,6 +612,28 @@ html[data-theme="dark"] .theme-icon-moon {
   flex-shrink: 0;
 }
 
+/* Hero 主下载按钮按访客平台切换操作系统图标 */
+.hero-os-icon {
+  display: none;
+}
+
+.hero-download-btn[data-os-icon="download"] .hero-os-icon-download,
+.hero-download-btn[data-os-icon="mac"] .hero-os-icon-mac,
+.hero-download-btn[data-os-icon="win"] .hero-os-icon-win {
+  display: block;
+}
+
+.hero-os-icon-mac {
+  width: 19px;
+  height: 19px;
+  margin-top: -1.5px;
+}
+
+.hero-os-icon-win {
+  width: 16px;
+  height: 16px;
+}
+
 /* 首屏错落弹簧入场 */
 .hero-stagger {
   animation: heroSpringIn 760ms var(--ease-spring) backwards;

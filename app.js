@@ -1014,6 +1014,7 @@
 
     var versionPrefix = displayTag ? displayTag + ' · ' : '';
     if (detectedPlatform === 'mobile' || detectedPlatform === 'other') {
+      heroBtn.setAttribute('data-os-icon', 'download');
       heroBtn.setAttribute('href', '#download');
       heroLabel.textContent = '获取桌面端 Plume';
       heroMeta.textContent = versionPrefix + '支持 macOS 与 Windows';
@@ -1024,12 +1025,15 @@
     heroBtn.setAttribute('href', heroAsset.url);
 
     if (detectedPlatform === 'mac-amd64') {
+      heroBtn.setAttribute('data-os-icon', 'mac');
       heroLabel.textContent = heroAsset.name ? '下载 macOS Intel 版' : '前往 GitHub 下载';
       heroMeta.textContent = versionPrefix + 'macOS 13.0+ Intel x86_64';
     } else if (detectedPlatform === 'win-amd64') {
+      heroBtn.setAttribute('data-os-icon', 'win');
       heroLabel.textContent = heroAsset.name ? '下载 Windows 版' : '前往 GitHub 下载';
       heroMeta.textContent = versionPrefix + 'Windows 64 位安装程序';
     } else {
+      heroBtn.setAttribute('data-os-icon', 'mac');
       heroLabel.textContent = heroAsset.name ? '下载 macOS Apple Silicon 版' : '前往 GitHub 下载';
       heroMeta.textContent = versionPrefix + 'macOS 13.0+';
     }
