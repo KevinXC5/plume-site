@@ -27,30 +27,50 @@
 
   var FEATURE_META = {
     aggregate: {
+      index: '01',
+      title: '会话手风琴与折角附件',
+      desc: '同一主题往来折叠为手风琴卡片，清晰呈现上下文；多格式折角文档附件支持悬停复制、另存为与右键定位，回复转发无损保留原 HTML 表格排版。',
       caption: '会话聚合手风琴、折角文档附件与 HTML 表格保真回复',
       pills: ['手风琴折叠行', 'PDF / XLS / PPT / ZIP 折角卡片', 'HTML 表格保真回复与签名分割线']
     },
     darkmode: {
+      index: '02',
+      title: '细图标侧栏与外观自定义',
+      desc: '侧边栏支持一键收起为 52px 细图标栏（含分层动态图标与邮箱悬停选文件夹），支持隐藏发件人头像、切换邮箱服务图标与发件人聚合，浅深外观通透护眼。',
       caption: '可收起 52px 细图标侧栏、融体列表与深色外观',
       pills: ['52px 细图标侧栏与分层微动效', '发件人头像开关与邮箱服务图标', '发件人一键聚合与多选整理']
     },
     ai: {
+      index: '03',
+      title: 'AI 智能摘要与快捷回复',
+      desc: '提炼自然段落摘要并生成上下文回复建议；内置 DeepSeek、OpenAI、通义千问、智谱 GLM、OpenRouter 与本地 / 局域网 Ollama 模型直连，支持全量拉取与可搜索单选。',
       caption: 'AI 智能摘要、上下文快捷回复与可搜索模型选择器',
       pills: ['自然段落摘要与回复建议', '全量模型拉取与搜索单选', 'DeepSeek / OpenAI / 局域网 Ollama 直连']
     },
     accounts: {
+      index: '04',
+      title: '多邮箱统一收发管理',
+      desc: '内置 Gmail、Outlook / Microsoft 365（OAuth2 PKCE + XOAUTH2）、QQ、163、iCloud 与自定义 IMAP/SMTP（支持独立加密方式与 HTTP/SOCKS5 网络代理），全目录增量同步配合 SQLite 离线缓存。',
       caption: '六合一多邮箱管理、Outlook OAuth2 与独立网络代理',
       pills: ['Gmail / Outlook OAuth2 / QQ / 163 / iCloud', '自定义加密方式与 HTTP/SOCKS5 代理', 'SQLite WAL + FTS5 离线缓存']
     },
     smartisan: {
+      index: '05',
+      title: '锤子 OS 轻拟物双风格',
+      desc: '默认保持经典简约气质，同时内置完整打磨的锤子 OS 轻拟物主题：暖象牙压纹与炭黑拉丝、微凹输入槽、微凸键帽、铭牌标签与发光蓝灯拨动开关，一键可视化切换。',
       caption: '锤子 OS 轻拟物与经典简约双风格可视化实时切换',
       pills: ['暖象牙压纹与炭黑拉丝', '微凹输入槽与实体微凸键帽', '标志性发光蓝灯拨动开关']
     },
     cli: {
+      index: '06',
+      title: '本地 CLI 与 AI 邮件整理',
+      desc: '同单二进制内置 plume CLI，默认彻底关闭不监听端口、不建软链；按需开启「仅读取与同步」或「允许整理与建规则」即可让本地 AI 批量全量同步、归类移动并沉淀自动规则，严禁发信、草稿与永久删除。',
       caption: '默认彻底关闭 · 开启建链关闭删链 · 专为本地 AI 自动化整理邮件设计',
       pills: ['默认零端口零软链暴露', 'sync --all 全量同步与 --dry-run 预演', '严禁发信、草稿与永久删除']
     }
   };
+
+  var DEFAULT_DISPLAY_VERSION = 'v0.2.3';
 
   var releaseState = buildReleaseState();
   var detectedPlatform = 'mac-arm64';
@@ -270,17 +290,26 @@
     syncActiveNavIndicator();
   }
 
-  // 初始化核心特性 Tab 与 Magic Move 高亮底壳
+  // 初始化宽屏核心特性舞台（横向 Magic Move 胶囊导航 + 步进切换 + 底部解说联动）
   function initFeatureTabs() {
     var tabsWrap = document.getElementById('feature-tabs');
     var indicator = document.getElementById('feature-tab-indicator');
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.feature-tab'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.feature-nav-btn'));
     var shots = Array.prototype.slice.call(document.querySelectorAll('[data-feature-shot]'));
     var pillsWrap = document.getElementById('feature-pills');
+    var detailIndex = document.getElementById('feature-detail-index');
+    var detailTitle = document.getElementById('feature-detail-title');
+    var detailDesc = document.getElementById('feature-detail-desc');
+    var stepCounter = document.getElementById('feature-step-counter');
+    var prevBtn = document.getElementById('feature-prev-btn');
+    var nextBtn = document.getElementById('feature-next-btn');
+
+    if (!tabs.length) return;
+    var activeIdx = 0;
 
     syncFeatureIndicator = function () {
       if (!tabsWrap || !indicator) return;
-      var activeTab = tabsWrap.querySelector('.feature-tab.is-active');
+      var activeTab = tabsWrap.querySelector('.feature-nav-btn.is-active');
       if (!activeTab) return;
       indicator.style.width = activeTab.offsetWidth + 'px';
       indicator.style.height = activeTab.offsetHeight + 'px';
@@ -289,10 +318,11 @@
     };
 
     function activate(featureKey) {
-      tabs.forEach(function (tab) {
+      tabs.forEach(function (tab, idx) {
         var active = tab.dataset.feature === featureKey;
         tab.classList.toggle('is-active', active);
         tab.setAttribute('aria-selected', String(active));
+        if (active) activeIdx = idx;
       });
 
       shots.forEach(function (shot) {
@@ -300,14 +330,21 @@
       });
 
       var meta = FEATURE_META[featureKey];
-      if (pillsWrap && meta) {
-        pillsWrap.innerHTML = '';
-        meta.pills.forEach(function (text) {
-          var span = document.createElement('span');
-          span.className = 'feature-pill';
-          span.textContent = text;
-          pillsWrap.appendChild(span);
-        });
+      if (meta) {
+        if (detailIndex) detailIndex.textContent = meta.index;
+        if (detailTitle) detailTitle.textContent = meta.title;
+        if (detailDesc) detailDesc.textContent = meta.desc;
+        if (stepCounter) stepCounter.textContent = meta.index + ' / 0' + tabs.length;
+
+        if (pillsWrap) {
+          pillsWrap.innerHTML = '';
+          meta.pills.forEach(function (text) {
+            var span = document.createElement('span');
+            span.className = 'feature-pill';
+            span.textContent = text;
+            pillsWrap.appendChild(span);
+          });
+        }
       }
 
       syncFeatureIndicator();
@@ -333,8 +370,292 @@
       });
     });
 
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        var prev = tabs[(activeIdx - 1 + tabs.length) % tabs.length];
+        if (prev) activate(prev.dataset.feature);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        var next = tabs[(activeIdx + 1) % tabs.length];
+        if (next) activate(next.dataset.feature);
+      });
+    }
+
     // 等待布局稳定后对齐初始滑块坐标
     requestAnimationFrame(syncFeatureIndicator);
+  }
+
+  // 初始化高频微交互剧场（验证码四入口 / 后台一键退订 / 托盘快捷卡片）
+  function initMicroDemos() {
+    initOtpDemo();
+    initUnsubDemo();
+    initTrayDemo();
+  }
+
+  // 1. 验证码自动识别与四大入口一键复制演示
+  function initOtpDemo() {
+    var stage = document.getElementById('otp-demo-stage');
+    if (!stage) return;
+
+    var surfaceBtns = Array.prototype.slice.call(document.querySelectorAll('[data-otp-surface]'));
+    var scenes = Array.prototype.slice.call(stage.querySelectorAll('[data-otp-scene]'));
+    var hudToast = document.getElementById('otp-hud-toast');
+    var hudText = document.getElementById('otp-hud-text');
+    var browserSlot = document.getElementById('otp-browser-slot');
+    var toastTimer = 0;
+    var slotTimer = 0;
+
+    function switchSurface(surface) {
+      stage.setAttribute('data-active-surface', surface);
+      surfaceBtns.forEach(function (btn) {
+        var active = btn.dataset.otpSurface === surface;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      scenes.forEach(function (scene) {
+        scene.classList.toggle('is-active', scene.dataset.otpScene === surface);
+      });
+    }
+
+    surfaceBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchSurface(btn.dataset.otpSurface);
+      });
+    });
+
+    stage.querySelectorAll('[data-otp-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.dataset.otpCopy || '';
+        var feedback = btn.dataset.otpFeedback || ('已复制验证码 ' + code);
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(code).catch(function () {});
+        }
+
+        if (hudToast && hudText) {
+          hudText.textContent = feedback;
+          hudToast.classList.add('is-shown');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            hudToast.classList.remove('is-shown');
+          }, 2400);
+        }
+
+        var labelTarget = btn.querySelector('.mock-otp-pill-label') || btn;
+        var originText = btn.dataset.originLabel || labelTarget.textContent;
+        btn.dataset.originLabel = originText;
+        btn.classList.add('is-copied');
+        labelTarget.textContent = '已复制 ✓';
+        clearTimeout(btn._copyResetTimer);
+        btn._copyResetTimer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          labelTarget.textContent = originText;
+        }, 1600);
+
+        // macOS 通知视角下同步演示浏览器保持焦点状态
+        if (stage.getAttribute('data-active-surface') === 'macos' && browserSlot) {
+          var placeholder = browserSlot.querySelector('.mock-input-placeholder');
+          if (placeholder) {
+            browserSlot.classList.add('is-filled');
+            placeholder.textContent = code;
+            clearTimeout(slotTimer);
+            slotTimer = setTimeout(function () {
+              browserSlot.classList.remove('is-filled');
+              placeholder.textContent = '等待粘贴…';
+            }, 2400);
+          }
+        }
+      });
+    });
+  }
+
+  // 2. 订阅邮件后台一键退订演示（旋转等待 -> 绿色持久已退订）
+  function initUnsubDemo() {
+    var bar = document.getElementById('unsub-demo-bar');
+    var btn = document.getElementById('unsub-demo-btn');
+    var textEl = document.getElementById('unsub-btn-text');
+    var pipeline = document.getElementById('unsub-demo-pipeline');
+    if (!bar || !btn || !textEl) return;
+
+    var steps = pipeline ? Array.prototype.slice.call(pipeline.querySelectorAll('.pipeline-step')) : [];
+    var timers = [];
+
+    function clearAllTimers() {
+      timers.forEach(function (id) { clearTimeout(id); });
+      timers = [];
+    }
+
+    function setPipelineStage(mode) {
+      steps.forEach(function (step, idx) {
+        step.classList.remove('is-active', 'is-done');
+        if (mode === 'idle' && idx === 0) {
+          step.classList.add('is-active');
+        } else if (mode === 'loading-1' && idx === 0) {
+          step.classList.add('is-active');
+        } else if (mode === 'loading-2') {
+          if (idx === 0) step.classList.add('is-done');
+          if (idx === 1) step.classList.add('is-active');
+        } else if (mode === 'done') {
+          if (idx === 0) step.classList.add('is-done');
+        }
+      });
+    }
+
+    btn.addEventListener('click', function () {
+      var state = bar.getAttribute('data-state') || 'idle';
+      if (state === 'loading') return;
+
+      clearAllTimers();
+
+      if (state === 'done') {
+        bar.setAttribute('data-state', 'idle');
+        textEl.textContent = '一键退订';
+        setPipelineStage('idle');
+        return;
+      }
+
+      bar.setAttribute('data-state', 'loading');
+      textEl.textContent = '退订中…';
+      setPipelineStage('loading-1');
+
+      timers.push(setTimeout(function () {
+        setPipelineStage('loading-2');
+      }, 380));
+
+      timers.push(setTimeout(function () {
+        bar.setAttribute('data-state', 'done');
+        textEl.textContent = '已退订';
+        setPipelineStage('done');
+      }, 920));
+    });
+  }
+
+  // 3. 菜单栏托盘快捷卡片演示（验证码胶囊 / 悬停展开已读与删除 / 废纸篓与彻底删除浮层）
+  function initTrayDemo() {
+    var card = document.getElementById('tray-demo-card');
+    if (!card) return;
+
+    var unreadBadge = document.getElementById('tray-unread-count');
+    var resetBtn = document.getElementById('tray-demo-reset');
+    var feedbackEl = document.getElementById('tray-demo-feedback');
+    var items = Array.prototype.slice.call(card.querySelectorAll('.mock-tray-item'));
+
+    function closeAllPopovers() {
+      card.querySelectorAll('.tray-delete-popover').forEach(function (pop) {
+        pop.hidden = true;
+      });
+      card.querySelectorAll('[data-tray-action="delete"]').forEach(function (btn) {
+        btn.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function refreshTrayStats() {
+      var unread = 0;
+      var changed = false;
+      items.forEach(function (item) {
+        var removed = item.classList.contains('is-removed');
+        var read = item.classList.contains('is-read');
+        if (removed || read) changed = true;
+        if (!removed && !read) unread += 1;
+      });
+
+      if (unreadBadge) {
+        unreadBadge.textContent = unread > 0 ? (unread + ' 封未读') : '全部已清';
+      }
+      if (resetBtn) {
+        resetBtn.hidden = !changed;
+      }
+    }
+
+    card.querySelectorAll('[data-tray-otp]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var code = chip.dataset.trayOtp || '';
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(code).catch(function () {});
+        }
+        var span = chip.querySelector('span');
+        if (span) {
+          chip.classList.add('is-copied');
+          span.textContent = '已复制';
+          clearTimeout(chip._timer);
+          chip._timer = setTimeout(function () {
+            chip.classList.remove('is-copied');
+            span.textContent = code;
+          }, 1500);
+        }
+        if (feedbackEl) {
+          feedbackEl.textContent = '已从托盘一键复制验证码 ' + code;
+        }
+      });
+    });
+
+    items.forEach(function (item) {
+      var readBtn = item.querySelector('[data-tray-action="read"]');
+      var deleteBtn = item.querySelector('[data-tray-action="delete"]');
+      var popover = item.querySelector('.tray-delete-popover');
+
+      if (readBtn) {
+        readBtn.addEventListener('click', function () {
+          closeAllPopovers();
+          var isRead = item.classList.toggle('is-read');
+          refreshTrayStats();
+          if (feedbackEl) {
+            feedbackEl.textContent = isRead ? '已顺手标记为已读，无需切回主窗口' : '已恢复为未读状态';
+          }
+        });
+      }
+
+      if (deleteBtn && popover) {
+        deleteBtn.addEventListener('click', function (event) {
+          event.stopPropagation();
+          var willOpen = popover.hidden;
+          closeAllPopovers();
+          if (willOpen) {
+            popover.hidden = false;
+            deleteBtn.classList.add('is-open');
+            deleteBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        popover.querySelectorAll('[data-tray-confirm]').forEach(function (choice) {
+          choice.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var mode = choice.dataset.trayConfirm;
+            closeAllPopovers();
+            item.classList.add('is-removed');
+            refreshTrayStats();
+            if (feedbackEl) {
+              feedbackEl.textContent = mode === 'purge'
+                ? '已彻底删除一次性邮件，可点右上角复原演示'
+                : '已移至废纸篓，可点右上角复原演示';
+            }
+          });
+        });
+      }
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        closeAllPopovers();
+        items.forEach(function (item) {
+          item.classList.remove('is-read', 'is-removed');
+        });
+        refreshTrayStats();
+        if (feedbackEl) {
+          feedbackEl.textContent = '悬停右侧按钮展开「已读 / 删除」，点击删除弹出轻量浮层';
+        }
+      });
+    }
+
+    document.addEventListener('click', function (event) {
+      if (!card.contains(event.target)) {
+        closeAllPopovers();
+      }
+    });
   }
 
   // 初始化卡片指针追光边框（Spotlight Hover Glow）
@@ -641,8 +962,9 @@
 
   // 将当前版本和识别到的平台同步到 Hero CTA 与多平台下载卡片
   function renderDownloadUI() {
+    var displayTag = releaseState.tag || DEFAULT_DISPLAY_VERSION;
     document.querySelectorAll('[data-release-version]').forEach(function (el) {
-      el.textContent = releaseState.tag || '见 GitHub';
+      el.textContent = displayTag;
     });
 
     var notesLink = document.getElementById('release-notes-link');
@@ -690,7 +1012,7 @@
 
     if (!heroBtn || !heroLabel || !heroMeta) return;
 
-    var versionPrefix = releaseState.tag ? releaseState.tag + ' · ' : '';
+    var versionPrefix = displayTag ? displayTag + ' · ' : '';
     if (detectedPlatform === 'mobile' || detectedPlatform === 'other') {
       heroBtn.setAttribute('href', '#download');
       heroLabel.textContent = '获取桌面端 Plume';
@@ -825,6 +1147,7 @@
     initPreviewSegmentedIndicator();
     initNavMagicPill();
     initFeatureTabs();
+    initMicroDemos();
     initSpotlightCards();
     initHeroStageTilt();
     initScrollEffects();

@@ -164,7 +164,7 @@
           </div>
 
           <div class="hero-meta hero-stagger" style="--stagger: 4;" id="hero-meta">
-            <span id="hero-meta-spec">支持 macOS 与 Windows</span>
+            <span id="hero-meta-spec">v0.2.3 · 支持 macOS 与 Windows</span>
             <span class="meta-dot" aria-hidden="true"></span>
             <a href="#download" class="meta-link">其他平台与架构</a>
           </div>
@@ -285,188 +285,205 @@
           <span class="section-eyebrow">核心体验</span>
           <h2 class="section-title">每一处交互，都按原生标准打磨</h2>
           <p class="section-desc">
-            从会话手风琴与折角文档附件，到内置 AI 摘要与多邮箱统一管理，克制排布让高频操作顺手自然。
+            从三栏主界面、AI 整理与双风格外观，到验证码一键复制、后台静默退订与托盘快捷卡片，高频细节顺手自然。
           </p>
         </div>
 
-        <!-- 交互式特性切换舞台 -->
-        <div class="feature-explorer reveal" data-spotlight>
-          <div class="feature-tabs" id="feature-tabs" role="tablist" aria-label="Plume 核心特性">
-            <div class="feature-tab-indicator" id="feature-tab-indicator" aria-hidden="true"></div>
+        <!-- 第一层：沉浸式宽屏主特性舞台（横向胶囊导航 + 宽幅画布 + 底部同步解说） -->
+        <div class="feature-showcase reveal" data-spotlight>
+          <div class="feature-showcase-bar">
+            <div class="feature-nav" id="feature-tabs" role="tablist" aria-label="Plume 核心界面特性">
+              <div class="feature-nav-indicator" id="feature-tab-indicator" aria-hidden="true"></div>
 
-            <button
-              type="button"
-              class="feature-tab is-active"
-              role="tab"
-              aria-selected="true"
-              aria-controls="feature-panel"
-              data-feature="aggregate"
-            >
-              <div class="feature-tab-head">
-                <span class="feature-tab-index">01</span>
-                <h3 class="feature-tab-title">会话手风琴与折角附件</h3>
-              </div>
-              <p class="feature-tab-text">
-                同一主题往来折叠为手风琴卡片，清晰呈现上下文；多格式折角文档附件支持悬停复制、另存为与右键定位，回复转发无损保留原 HTML 表格排版。
-              </p>
-            </button>
+              <button
+                type="button"
+                class="feature-nav-btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="feature-panel"
+                data-feature="aggregate"
+              >
+                <svg class="feature-nav-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="3" width="13" height="3.6" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+                  <rect x="2.5" y="8.2" width="13" height="6.8" rx="1.4" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M5.5 11.4H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                </svg>
+                <span>会话与附件</span>
+              </button>
 
-            <button
-              type="button"
-              class="feature-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="feature-panel"
-              data-feature="darkmode"
-            >
-              <div class="feature-tab-head">
-                <span class="feature-tab-index">02</span>
-                <h3 class="feature-tab-title">细图标侧栏与外观自定义</h3>
-              </div>
-              <p class="feature-tab-text">
-                侧边栏支持一键收起为 52px 细图标栏（含分层动态图标与邮箱悬停选文件夹），支持隐藏发件人头像、切换邮箱服务图标与发件人聚合，浅深外观通透护眼。
-              </p>
-            </button>
+              <button
+                type="button"
+                class="feature-nav-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="feature-panel"
+                data-feature="darkmode"
+              >
+                <svg class="feature-nav-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="3" width="13" height="12" rx="2.2" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M6.6 3.5V14.5" stroke="currentColor" stroke-width="1.35"/>
+                  <circle cx="4.55" cy="6.6" r="0.85" fill="currentColor"/>
+                  <circle cx="4.55" cy="9.4" r="0.85" fill="currentColor"/>
+                </svg>
+                <span>细图标侧栏</span>
+              </button>
 
-            <button
-              type="button"
-              class="feature-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="feature-panel"
-              data-feature="ai"
-            >
-              <div class="feature-tab-head">
-                <span class="feature-tab-index">03</span>
-                <h3 class="feature-tab-title">AI 智能摘要与快捷回复</h3>
-              </div>
-              <p class="feature-tab-text">
-                提炼自然段落摘要并生成上下文回复建议；内置 DeepSeek、OpenAI、通义千问、智谱 GLM、OpenRouter 与本地 / 局域网 Ollama 模型直连，支持全量拉取与可搜索单选。
-              </p>
-            </button>
+              <button
+                type="button"
+                class="feature-nav-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="feature-panel"
+                data-feature="ai"
+              >
+                <svg class="feature-nav-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M9 2.4L10.65 6.85L15.1 8.5L10.65 10.15L9 14.6L7.35 10.15L2.9 8.5L7.35 6.85L9 2.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                </svg>
+                <span>AI 摘要回复</span>
+              </button>
 
-            <button
-              type="button"
-              class="feature-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="feature-panel"
-              data-feature="accounts"
-            >
-              <div class="feature-tab-head">
-                <span class="feature-tab-index">04</span>
-                <h3 class="feature-tab-title">多邮箱统一收发管理</h3>
-              </div>
-              <p class="feature-tab-text">
-                内置 Gmail、Outlook / Microsoft 365（OAuth2 PKCE + XOAUTH2）、QQ、163、iCloud 与自定义 IMAP/SMTP（支持独立加密方式与 HTTP/SOCKS5 网络代理），全目录增量同步配合 SQLite 离线缓存。
-              </p>
-            </button>
+              <button
+                type="button"
+                class="feature-nav-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="feature-panel"
+                data-feature="accounts"
+              >
+                <svg class="feature-nav-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="4" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M3.5 5.4L9 9.6L14.5 5.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>多邮箱管理</span>
+              </button>
 
-            <button
-              type="button"
-              class="feature-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="feature-panel"
-              data-feature="smartisan"
-            >
-              <div class="feature-tab-head">
-                <span class="feature-tab-index">05</span>
-                <h3 class="feature-tab-title">锤子 OS 轻拟物双风格</h3>
-              </div>
-              <p class="feature-tab-text">
-                默认保持经典简约气质，同时内置完整打磨的锤子 OS 轻拟物主题：暖象牙压纹与炭黑拉丝、微凹输入槽、微凸键帽、铭牌标签与发光蓝灯拨动开关，一键可视化切换。
-              </p>
-            </button>
+              <button
+                type="button"
+                class="feature-nav-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="feature-panel"
+                data-feature="smartisan"
+              >
+                <svg class="feature-nav-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="5" width="13" height="8" rx="4" stroke="currentColor" stroke-width="1.35"/>
+                  <circle cx="11.5" cy="9" r="2.2" fill="currentColor"/>
+                </svg>
+                <span>锤子拟物风</span>
+              </button>
 
-            <button
-              type="button"
-              class="feature-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="feature-panel"
-              data-feature="cli"
-            >
-              <div class="feature-tab-head">
-                <span class="feature-tab-index">06</span>
-                <h3 class="feature-tab-title">本地 CLI 与 AI 邮件整理</h3>
-              </div>
-              <p class="feature-tab-text">
-                同单二进制内置 plume CLI，默认彻底关闭不监听端口、不建软链；按需开启「仅读取与同步」或「允许整理与建规则」即可让本地 AI 批量全量同步、归类移动并沉淀自动规则，严禁发信、草稿与永久删除。
-              </p>
-            </button>
+              <button
+                type="button"
+                class="feature-nav-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="feature-panel"
+                data-feature="cli"
+              >
+                <svg class="feature-nav-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="3.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M5.6 7.2L7.9 9.1L5.6 11M9.5 11H12.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>本地 CLI</span>
+              </button>
+            </div>
           </div>
 
-          <div class="feature-stage" id="feature-panel" role="tabpanel">
-            <button
-              type="button"
-              class="feature-visual-btn"
-              id="feature-zoom-trigger"
-              aria-label="放大查看当前特性截图"
-            >
-              <img
-                class="feature-shot is-visible"
-                data-feature-shot="aggregate"
-                src="./assets/screenshots/plume-light-aggregate-attachments.png"
-                alt="Plume 会话聚合手风琴与多格式折角文档附件卡片"
-                width="2880"
-                height="2000"
-                decoding="async"
+          <div class="feature-showcase-body" id="feature-panel" role="tabpanel">
+            <div class="feature-canvas-wrap">
+              <button
+                type="button"
+                class="feature-visual-btn"
+                id="feature-zoom-trigger"
+                aria-label="放大查看当前特性截图"
               >
-              <img
-                class="feature-shot"
-                data-feature-shot="darkmode"
-                src="./assets/screenshots/plume-dark-home.png"
-                alt="Plume 深色外观与发件人聚合视图"
-                width="2880"
-                height="2000"
-                decoding="async"
-              >
-              <img
-                class="feature-shot"
-                data-feature-shot="ai"
-                src="./assets/screenshots/plume-light-ai-reply.png"
-                alt="Plume 内置 AI 智能摘要与快捷回复建议"
-                width="2880"
-                height="2000"
-                decoding="async"
-              >
-              <img
-                class="feature-shot"
-                data-feature-shot="accounts"
-                src="./assets/screenshots/plume-accounts-dialog.png"
-                alt="Plume 六合一多邮箱账号管理弹窗（支持 Gmail、Outlook OAuth2、QQ、163、iCloud 与自定义 IMAP）"
-                width="2880"
-                height="2000"
-                decoding="async"
-              >
-              <img
-                class="feature-shot"
-                data-feature-shot="smartisan"
-                src="./assets/screenshots/plume-smartisan-settings.png"
-                alt="Plume 锤子 OS 轻拟物与经典简约双风格可视化预览切换"
-                width="2880"
-                height="2000"
-                decoding="async"
-              >
-              <img
-                class="feature-shot"
-                data-feature-shot="cli"
-                src="./assets/screenshots/plume-cli-settings.png"
-                alt="Plume 本地 CLI 分级权限控制页（默认彻底关闭、按需建链、关闭自动移除软链）"
-                width="2880"
-                height="2000"
-                decoding="async"
-              >
-              <span class="zoom-hint" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none">
-                  <path d="M10.5 2.5H13.5V5.5M5.5 13.5H2.5V10.5M13.3 2.7L9.4 6.6M2.7 13.3L6.6 9.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                放大细节
-              </span>
-            </button>
+                <img
+                  class="feature-shot is-visible"
+                  data-feature-shot="aggregate"
+                  src="./assets/screenshots/plume-light-aggregate-attachments.png"
+                  alt="Plume 会话聚合手风琴与多格式折角文档附件卡片"
+                  width="2880"
+                  height="2000"
+                  decoding="async"
+                >
+                <img
+                  class="feature-shot"
+                  data-feature-shot="darkmode"
+                  src="./assets/screenshots/plume-dark-home.png"
+                  alt="Plume 深色外观与可收起细图标侧栏、发件人聚合视图"
+                  width="2880"
+                  height="2000"
+                  decoding="async"
+                >
+                <img
+                  class="feature-shot"
+                  data-feature-shot="ai"
+                  src="./assets/screenshots/plume-light-ai-reply.png"
+                  alt="Plume 内置 AI 智能摘要与快捷回复建议"
+                  width="2880"
+                  height="2000"
+                  decoding="async"
+                >
+                <img
+                  class="feature-shot"
+                  data-feature-shot="accounts"
+                  src="./assets/screenshots/plume-accounts-dialog.png"
+                  alt="Plume 六合一多邮箱账号管理弹窗（支持 Gmail、Outlook OAuth2、QQ、163、iCloud 与自定义 IMAP）"
+                  width="2880"
+                  height="2000"
+                  decoding="async"
+                >
+                <img
+                  class="feature-shot"
+                  data-feature-shot="smartisan"
+                  src="./assets/screenshots/plume-smartisan-settings.png"
+                  alt="Plume 锤子 OS 轻拟物与经典简约双风格可视化预览切换"
+                  width="2880"
+                  height="2000"
+                  decoding="async"
+                >
+                <img
+                  class="feature-shot"
+                  data-feature-shot="cli"
+                  src="./assets/screenshots/plume-cli-settings.png"
+                  alt="Plume 本地 CLI 分级权限控制页（默认彻底关闭、按需建链、关闭自动移除软链）"
+                  width="2880"
+                  height="2000"
+                  decoding="async"
+                >
+                <span class="zoom-hint" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M10.5 2.5H13.5V5.5M5.5 13.5H2.5V10.5M13.3 2.7L9.4 6.6M2.7 13.3L6.6 9.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  放大细节
+                </span>
+              </button>
 
-            <div class="feature-stage-footer">
+              <div class="feature-step-controls" aria-label="切换上下一项特性">
+                <button type="button" class="feature-step-btn" id="feature-prev-btn" aria-label="上一项特性">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M9.8 3.5L5.3 8L9.8 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <span class="feature-step-counter" id="feature-step-counter">01 / 06</span>
+                <button type="button" class="feature-step-btn" id="feature-next-btn" aria-label="下一项特性">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6.2 3.5L10.7 8L6.2 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="feature-showcase-detail">
+              <div class="feature-detail-copy">
+                <div class="feature-detail-head">
+                  <span class="feature-detail-index" id="feature-detail-index">01</span>
+                  <h3 class="feature-detail-title" id="feature-detail-title">会话手风琴与折角附件</h3>
+                </div>
+                <p class="feature-detail-desc" id="feature-detail-desc">
+                  同一主题往来折叠为手风琴卡片，清晰呈现上下文；多格式折角文档附件支持悬停复制、另存为与右键定位，回复转发无损保留原 HTML 表格排版。
+                </p>
+              </div>
               <div class="feature-pills" id="feature-pills">
                 <span class="feature-pill">手风琴折叠行</span>
                 <span class="feature-pill">PDF / XLS / PPT / ZIP 折角卡片</span>
@@ -476,20 +493,377 @@
           </div>
         </div>
 
-        <!-- 细节能力 Bento 网格（视觉微插画 + 指针追光边框 + 错落显现） -->
+        <!-- 第二层：高频微交互剧场（真实可点按体验） -->
+        <div class="micro-section">
+          <div class="micro-section-head reveal">
+            <div class="micro-head-left">
+              <span class="version-pill">
+                <span class="version-pill-dot" aria-hidden="true"></span>
+                细节体验
+              </span>
+              <h3 class="micro-section-title">高频微交互，顺手到几乎无感</h3>
+            </div>
+            <p class="micro-section-desc">
+              无需打断手头工作或打开主窗口，验证码复制、营销邮件退订与托盘清理都能一气呵成。下方卡片可直接点击体验。
+            </p>
+          </div>
+
+          <div class="micro-grid">
+            <!-- 领衔全宽卡：验证码自动识别与一键复制（四入口切换 + 真实静默复制体验） -->
+            <article class="micro-card micro-card-otp reveal" data-spotlight>
+              <div class="micro-otp-layout">
+                <div class="micro-otp-copy">
+                  <div class="micro-card-eyebrow">
+                    <span class="micro-badge micro-badge-indigo">纯本地离线</span>
+                    <span class="micro-badge">毫秒级识别</span>
+                    <span class="micro-badge">遵循隐藏预览隐私开关</span>
+                  </div>
+                  <h4 class="micro-card-title">验证码自动识别与一键复制</h4>
+                  <p class="micro-card-desc">
+                    纯本地离线解析中英文一次性验证码，自动过滤邮箱地址、订单号、年份与账单金额等误报；覆盖系统通知、应用内弹窗、菜单栏托盘与正文阅读器四大高频入口。
+                  </p>
+
+                  <div class="otp-surface-tabs" role="tablist" aria-label="验证码四大入口">
+                    <button type="button" class="otp-surface-btn is-active" role="tab" aria-selected="true" data-otp-surface="macos">
+                      <span class="otp-surface-dot" aria-hidden="true"></span>
+                      <span class="otp-surface-label">macOS 原生通知</span>
+                      <span class="otp-surface-hint">不抢焦点</span>
+                    </button>
+                    <button type="button" class="otp-surface-btn" role="tab" aria-selected="false" data-otp-surface="inapp">
+                      <span class="otp-surface-dot" aria-hidden="true"></span>
+                      <span class="otp-surface-label">应用内新邮件弹窗</span>
+                      <span class="otp-surface-hint">浮窗直拷</span>
+                    </button>
+                    <button type="button" class="otp-surface-btn" role="tab" aria-selected="false" data-otp-surface="tray">
+                      <span class="otp-surface-dot" aria-hidden="true"></span>
+                      <span class="otp-surface-label">菜单栏托盘卡片</span>
+                      <span class="otp-surface-hint">随手点按</span>
+                    </button>
+                    <button type="button" class="otp-surface-btn" role="tab" aria-selected="false" data-otp-surface="reader">
+                      <span class="otp-surface-dot" aria-hidden="true"></span>
+                      <span class="otp-surface-label">正文阅读器快捷条</span>
+                      <span class="otp-surface-hint">顶部高亮</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="micro-otp-stage" id="otp-demo-stage" data-active-surface="macos">
+                  <!-- 顶部静默轻提示 Toast -->
+                  <div class="otp-hud-toast" id="otp-hud-toast" role="status" aria-live="polite">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6.5" fill="currentColor" fill-opacity="0.16"/>
+                      <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="otp-hud-text">已复制验证码 849206 · 浏览器焦点未打断</span>
+                  </div>
+
+                  <!-- 入口 1：macOS 原生通知（后台静默复制不抢焦点） -->
+                  <div class="otp-scene is-active" data-otp-scene="macos">
+                    <div class="mock-browser-bg" aria-hidden="true">
+                      <div class="mock-browser-bar">
+                        <span class="mock-traffic"><i></i><i></i><i></i></span>
+                        <span class="mock-url">github.com/sessions/verified-device</span>
+                        <span class="mock-focus-badge">当前激活窗口</span>
+                      </div>
+                      <div class="mock-browser-input">
+                        <span class="mock-input-label">输入 6 位邮箱验证码</span>
+                        <span class="mock-input-box" id="otp-browser-slot">
+                          <span class="mock-caret"></span>
+                          <span class="mock-input-placeholder">等待粘贴…</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="mock-macos-notif">
+                      <img
+                        class="mock-app-icon"
+                        src="./assets/icons/icon-light.svg"
+                        data-light-src="./assets/icons/icon-light.svg"
+                        data-dark-src="./assets/icons/icon-dark.svg"
+                        alt=""
+                        width="32"
+                        height="32"
+                      >
+                      <div class="mock-notif-body">
+                        <div class="mock-notif-top">
+                          <strong>GitHub · 设备登录验证</strong>
+                          <span>刚刚</span>
+                        </div>
+                        <p>您的登录验证码为 <b>849206</b>，10 分钟内有效，请勿泄露给他人。</p>
+                      </div>
+                      <button
+                        type="button"
+                        class="mock-copy-action"
+                        data-otp-copy="849206"
+                        data-otp-feedback="已静默复制 849206 · 浏览器焦点保持不变"
+                      >
+                        复制验证码
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- 入口 2：应用内新邮件弹窗 -->
+                  <div class="otp-scene" data-otp-scene="inapp">
+                    <div class="mock-inapp-toast">
+                      <div class="mock-inapp-head">
+                        <span class="mock-inapp-dot"></span>
+                        <span class="mock-inapp-from">Stripe Security</span>
+                        <span class="mock-inapp-account">work@company.com</span>
+                      </div>
+                      <div class="mock-inapp-subject">Your verification code is 619042</div>
+                      <div class="mock-inapp-foot">
+                        <span class="mock-filter-note">已自动过滤订单号 #2026-88104</span>
+                        <button
+                          type="button"
+                          class="mock-otp-pill"
+                          data-otp-copy="619042"
+                          data-otp-feedback="已复制验证码 619042"
+                        >
+                          <span class="mock-otp-code">619042</span>
+                          <span class="mock-otp-pill-label">复制</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 入口 3：菜单栏托盘快捷卡片验证码入口 -->
+                  <div class="otp-scene" data-otp-scene="tray">
+                    <div class="mock-tray-mini">
+                      <div class="mock-tray-mini-head">
+                        <img
+                          class="mock-mini-logo"
+                          src="./assets/icons/icon-light.svg"
+                          data-light-src="./assets/icons/icon-light.svg"
+                          data-dark-src="./assets/icons/icon-dark.svg"
+                          alt=""
+                          width="18"
+                          height="18"
+                        >
+                        <span>Plume 托盘快捷卡片</span>
+                        <span class="mock-mini-badge">1 封未读</span>
+                      </div>
+                      <div class="mock-tray-mini-row">
+                        <div class="mock-tray-mini-info">
+                          <strong>阿里云安全中心</strong>
+                          <span>安全验证：本次操作验证码 394817</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="mock-otp-pill"
+                          data-otp-copy="394817"
+                          data-otp-feedback="已从托盘复制验证码 394817"
+                        >
+                          <span class="mock-otp-code">394817</span>
+                          <span class="mock-otp-pill-label">复制</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 入口 4：邮件正文阅读器顶部快捷条 -->
+                  <div class="otp-scene" data-otp-scene="reader">
+                    <div class="mock-reader-card">
+                      <div class="mock-reader-banner">
+                        <div class="mock-reader-banner-left">
+                          <span class="mock-reader-icon" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none">
+                              <path d="M8 2.2L13 4.2V7.8C13 10.9 10.9 13.3 8 14.2C5.1 13.3 3 10.9 3 7.8V4.2L8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                              <path d="M6.2 8.2L7.5 9.5L10.1 6.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </span>
+                          <span>识别到一次性验证码</span>
+                          <code class="mock-reader-code">752910</code>
+                        </div>
+                        <button
+                          type="button"
+                          class="mock-copy-action is-compact"
+                          data-otp-copy="752910"
+                          data-otp-feedback="已从阅读器复制验证码 752910"
+                        >
+                          一键复制
+                        </button>
+                      </div>
+                      <div class="mock-reader-body" aria-hidden="true">
+                        <div class="mock-reader-line w-70"></div>
+                        <div class="mock-reader-line w-92"></div>
+                        <div class="mock-reader-line w-55"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="otp-stage-footnote">
+                    <span>智能防误报：排除邮箱 / 订单号 / 年份 / 账单金额</span>
+                    <span class="otp-stage-tip">点击按钮体验</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 下排左卡：订阅邮件后台一键退订 -->
+            <article class="micro-card micro-card-unsub reveal" style="--reveal-delay: 80ms;" data-spotlight>
+              <div class="micro-stage micro-unsub-stage">
+                <div class="mock-unsub-bar" id="unsub-demo-bar" data-state="idle">
+                  <div class="mock-unsub-meta">
+                    <span class="mock-unsub-tag">订阅邮件</span>
+                    <div class="mock-unsub-sender">
+                      <strong>Weekly Design Digest</strong>
+                      <span>RFC 8058 One-Click POST</span>
+                    </div>
+                  </div>
+                  <button type="button" class="mock-unsub-btn" id="unsub-demo-btn">
+                    <span class="unsub-spinner" aria-hidden="true"></span>
+                    <svg class="unsub-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3.5 8.3L6.6 11.4L12.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="unsub-btn-text" id="unsub-btn-text">一键退订</span>
+                  </button>
+                </div>
+
+                <div class="mock-unsub-pipeline" id="unsub-demo-pipeline" aria-label="退订执行策略">
+                  <div class="pipeline-step is-active" data-pipeline="rfc">
+                    <span class="pipeline-dot"></span>
+                    <span>RFC 8058 / mailto 后台静默退订</span>
+                  </div>
+                  <div class="pipeline-step" data-pipeline="footer">
+                    <span class="pipeline-dot"></span>
+                    <span>无标准头自动识别正文页脚链接</span>
+                  </div>
+                  <div class="pipeline-step" data-pipeline="fallback">
+                    <span class="pipeline-dot"></span>
+                    <span>遇人机验证安全降级浏览器 · 防 SSRF</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="micro-card-body">
+                <div class="micro-card-eyebrow">
+                  <span class="micro-badge micro-badge-emerald">后台静默</span>
+                  <span class="micro-badge">状态持久化</span>
+                </div>
+                <h4 class="micro-card-title">订阅邮件后台一键退订</h4>
+                <p class="micro-card-desc">
+                  优先通过 RFC 8058 One-Click POST 与 mailto 静默退订，历史缓存与无标准头邮件自动识别正文页脚链接并后台尝试；含等待旋转动效与已退订状态持久化，遇登录或人机验证自动降级为安全浏览器打开，全程防 SSRF。
+                </p>
+              </div>
+            </article>
+
+            <!-- 下排右卡：菜单栏托盘快捷卡片 -->
+            <article class="micro-card micro-card-tray reveal" style="--reveal-delay: 140ms;" data-spotlight>
+              <div class="micro-stage micro-tray-stage">
+                <div class="mock-tray-card" id="tray-demo-card">
+                  <div class="mock-tray-header">
+                    <div class="mock-tray-brand">
+                      <img
+                        class="mock-tray-logo"
+                        src="./assets/icons/icon-light.svg"
+                        data-light-src="./assets/icons/icon-light.svg"
+                        data-dark-src="./assets/icons/icon-dark.svg"
+                        alt="Plume 官方图标"
+                        width="20"
+                        height="20"
+                      >
+                      <span>Plume</span>
+                      <span class="mock-tray-unread" id="tray-unread-count">2 封未读</span>
+                    </div>
+                    <button type="button" class="mock-tray-reset" id="tray-demo-reset" hidden>复原演示</button>
+                  </div>
+
+                  <div class="mock-tray-list" id="tray-demo-list">
+                    <div class="mock-tray-item is-featured" data-tray-item="otp-mail">
+                      <div class="mock-tray-item-main">
+                        <div class="mock-tray-item-top">
+                          <span class="mock-tray-unread-dot"></span>
+                          <strong>Cloudflare</strong>
+                          <span class="mock-tray-time">刚刚</span>
+                        </div>
+                        <div class="mock-tray-preview">验证码 482915 · 5 分钟内有效</div>
+                      </div>
+
+                      <div class="mock-tray-controls">
+                        <button type="button" class="mock-tray-otp-chip" data-tray-otp="482915" title="一键复制验证码">
+                          <span>482915</span>
+                          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                            <rect x="4.5" y="4.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.25"/>
+                            <path d="M9.5 4.5V3.4C9.5 2.74 8.96 2.2 8.3 2.2H3.4C2.74 2.2 2.2 2.74 2.2 3.4V8.3C2.2 8.96 2.74 9.5 3.4 9.5H4.5" stroke="currentColor" stroke-width="1.25"/>
+                          </svg>
+                        </button>
+                        <button type="button" class="tray-expand-btn is-read" data-tray-action="read" aria-label="标记已读">
+                          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                            <path d="M3 7.3L5.7 10L11 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          <span class="tray-expand-label">已读</span>
+                        </button>
+                        <div class="tray-delete-wrap">
+                          <button type="button" class="tray-expand-btn is-delete" data-tray-action="delete" aria-label="删除邮件" aria-expanded="false">
+                            <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                              <path d="M2.6 4H11.4M5.2 4V2.9C5.2 2.57 5.47 2.3 5.8 2.3H8.2C8.53 2.3 8.8 2.57 8.8 2.9V4M4.1 4L4.6 11.1C4.64 11.5 4.97 11.8 5.37 11.8H8.63C9.03 11.8 9.36 11.5 9.4 11.1L9.9 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="tray-expand-label">删除</span>
+                          </button>
+                          <div class="tray-delete-popover" role="menu" hidden>
+                            <button type="button" class="tray-pop-item" data-tray-confirm="trash">移至废纸篓</button>
+                            <button type="button" class="tray-pop-item is-danger" data-tray-confirm="purge">彻底删除</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mock-tray-item" data-tray-item="promo-mail">
+                      <div class="mock-tray-item-main">
+                        <div class="mock-tray-item-top">
+                          <span class="mock-tray-unread-dot"></span>
+                          <strong>Vercel Status</strong>
+                          <span class="mock-tray-time">3 分钟前</span>
+                        </div>
+                        <div class="mock-tray-preview">Production deployment plume-site succeeded</div>
+                      </div>
+
+                      <div class="mock-tray-controls">
+                        <button type="button" class="tray-expand-btn is-read" data-tray-action="read" aria-label="标记已读">
+                          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                            <path d="M3 7.3L5.7 10L11 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          <span class="tray-expand-label">已读</span>
+                        </button>
+                        <div class="tray-delete-wrap">
+                          <button type="button" class="tray-expand-btn is-delete" data-tray-action="delete" aria-label="删除邮件" aria-expanded="false">
+                            <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                              <path d="M2.6 4H11.4M5.2 4V2.9C5.2 2.57 5.47 2.3 5.8 2.3H8.2C8.53 2.3 8.8 2.57 8.8 2.9V4M4.1 4L4.6 11.1C4.64 11.5 4.97 11.8 5.37 11.8H8.63C9.03 11.8 9.36 11.5 9.4 11.1L9.9 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="tray-expand-label">删除</span>
+                          </button>
+                          <div class="tray-delete-popover" role="menu" hidden>
+                            <button type="button" class="tray-pop-item" data-tray-confirm="trash">移至废纸篓</button>
+                            <button type="button" class="tray-pop-item is-danger" data-tray-confirm="purge">彻底删除</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mock-tray-feedback" id="tray-demo-feedback" aria-live="polite">
+                    悬停右侧按钮展开「已读 / 删除」，点击删除弹出轻量浮层
+                  </div>
+                </div>
+              </div>
+
+              <div class="micro-card-body">
+                <div class="micro-card-eyebrow">
+                  <span class="micro-badge micro-badge-sky">菜单栏 / 托盘</span>
+                  <span class="micro-badge">深浅官方 Logo</span>
+                </div>
+                <h4 class="micro-card-title">菜单栏托盘快捷卡片</h4>
+                <p class="micro-card-desc">
+                  采用官方深浅色应用 Logo 与宽幅未读预览，内嵌验证码一键复制胶囊；右侧悬停展开文字的绿色「已读」与红色「删除」按钮（点击删除在旁弹出「移至废纸篓 / 彻底删除」轻量浮层），不用打开主窗口就能顺手清理一次性邮件。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 第三层：精装底层能力 2×2 矩阵（零重复、视觉舒展） -->
         <div class="bento-grid">
           <article class="bento-card reveal" style="--reveal-delay: 0ms;" data-spotlight>
-            <div class="bento-visual visual-docs" aria-hidden="true">
-              <span class="mini-doc doc-pdf"><i></i><b>PDF</b></span>
-              <span class="mini-doc doc-xls"><i></i><b>XLS</b></span>
-              <span class="mini-doc doc-ppt"><i></i><b>PPT</b></span>
-              <span class="mini-doc doc-zip"><i></i><b>ZIP</b></span>
-            </div>
-            <h3>折角文档风附件</h3>
-            <p>按文件类型区分色彩徽章，鼠标悬停即可快捷复制、另存为，右键直达系统目录定位。</p>
-          </article>
-
-          <article class="bento-card reveal" style="--reveal-delay: 60ms;" data-spotlight>
             <div class="bento-visual visual-cleanup" aria-hidden="true">
               <div class="cleanup-head">
                 <span class="cleanup-flag">
@@ -507,11 +881,13 @@
                 <span>已归档</span>
               </div>
             </div>
-            <h3>邮箱空间清理与存储直达</h3>
-            <p>按大体积邮件、附件与时间区间精准筛查，默认保护红旗重要邮件，支持一键打开本地存储目录并安全释放空间。</p>
+            <div class="bento-body">
+              <h3>邮箱空间清理与存储直达</h3>
+              <p>按大体积邮件、附件与时间区间精准筛查，默认保护红旗重要邮件，支持一键打开本地存储目录并安全释放空间。</p>
+            </div>
           </article>
 
-          <article class="bento-card reveal" style="--reveal-delay: 120ms;" data-spotlight>
+          <article class="bento-card reveal" style="--reveal-delay: 60ms;" data-spotlight>
             <div class="bento-visual visual-search" aria-hidden="true">
               <div class="mini-searchbar">
                 <svg viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.7 10.7L13.6 13.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -523,11 +899,13 @@
                 <span>离线秒开</span>
               </div>
             </div>
-            <h3>离线缓存与增量同步</h3>
-            <p>纯 Go SQLite（WAL + FTS5）本地存储引擎支持全目录 UID 增量同步与断网秒开全文检索，跨账号即时定位邮件。</p>
+            <div class="bento-body">
+              <h3>离线缓存与增量同步</h3>
+              <p>纯 Go SQLite（WAL + FTS5）本地存储引擎支持全目录 UID 增量同步与断网秒开全文检索，跨账号即时定位邮件。</p>
+            </div>
           </article>
 
-          <article class="bento-card reveal" style="--reveal-delay: 180ms;" data-spotlight>
+          <article class="bento-card reveal" style="--reveal-delay: 120ms;" data-spotlight>
             <div class="bento-visual visual-command" aria-hidden="true">
               <div class="keycap-pair">
                 <span class="keycap">⌘</span>
@@ -536,27 +914,13 @@
               </div>
               <span class="command-hint-pill">快速跳转 · 收起侧栏 · 联系人管理</span>
             </div>
-            <h3>命令面板与内置通讯录</h3>
-            <p>随时按 ⌘K 唤起命令面板或 ⌘\ 收起侧边栏；内置联系人管理自动收录往来地址，支持星标分组与写信补全。</p>
-          </article>
-
-          <article class="bento-card reveal" style="--reveal-delay: 240ms;" data-spotlight>
-            <div class="bento-visual visual-menubar" aria-hidden="true">
-              <div class="mini-menubar-pill">
-                <span class="menubar-feather">
-                  <svg viewBox="0 0 16 16" fill="none"><path d="M13 3C9.6 3.2 6.8 5.4 5.5 8.6L3.4 12.6L4.6 13L6.2 10.2C8.9 10 11.9 7.8 13 3Z" fill="currentColor"/></svg>
-                </span>
-                <span class="menubar-count">3</span>
-                <span class="menubar-divider"></span>
-                <span class="menubar-time">14:05</span>
-              </div>
-              <span class="menubar-sub">菜单栏与托盘实时未读</span>
+            <div class="bento-body">
+              <h3>命令面板与内置通讯录</h3>
+              <p>随时按 ⌘K 唤起命令面板或 ⌘\ 收起侧边栏；内置联系人管理自动收录往来地址，支持星标分组与写信补全。</p>
             </div>
-            <h3>菜单栏与系统托盘</h3>
-            <p>常驻系统菜单栏或托盘实时呈现未读数量，来信第一时间知晓，无多余弹窗干扰。</p>
           </article>
 
-          <article class="bento-card reveal" style="--reveal-delay: 300ms;" data-spotlight>
+          <article class="bento-card reveal" style="--reveal-delay: 180ms;" data-spotlight>
             <div class="bento-visual visual-security" aria-hidden="true">
               <div class="shield-badge">
                 <svg viewBox="0 0 24 24" fill="none">
@@ -569,8 +933,10 @@
                 <span class="security-tag security-tag-sig">Ed25519 验签</span>
               </div>
             </div>
-            <h3>本地加密保险箱与签名更新</h3>
-            <p>授权码、OAuth2 令牌、代理密码与 AI Key 经独立主密钥 AES-256-GCM 加密落盘；内置 Ed25519 验签在线增量更新。</p>
+            <div class="bento-body">
+              <h3>本地加密保险箱与签名更新</h3>
+              <p>授权码、OAuth2 令牌、代理密码与 AI Key 经独立主密钥 AES-256-GCM 加密落盘；内置 Ed25519 验签在线增量更新。</p>
+            </div>
           </article>
         </div>
 
@@ -720,7 +1086,7 @@
           <div class="release-status-left">
             <span class="release-dot" aria-hidden="true"></span>
             <span>最新版本</span>
-            <strong class="release-tag-text" data-release-version>见 GitHub</strong>
+            <strong class="release-tag-text" data-release-version>v0.2.3</strong>
             <span class="release-date" id="release-date"></span>
           </div>
           <a
